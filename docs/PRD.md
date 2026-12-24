@@ -175,7 +175,7 @@ Pengujian dengan `php artisan test`, semuanya lulus:
 
 Online:
 
-- [ ] URL Vercel terbuka tanpa login, dan halaman admin bisa dipakai di sana.
+- [x] URL Vercel terbuka tanpa login, dan halaman admin bisa dipakai di sana.
 - [x] Database berjalan di PostgreSQL Supabase dengan Data API nonaktif.
 - [x] Gambar yang diunggah dari admin tersimpan di Supabase Storage dan tetap tampil setelah deploy ulang.
 - [x] Repositori GitHub tidak memuat `.env`, API key, atau kata sandi.
