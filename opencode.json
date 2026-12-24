@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "edit": "allow",
+    "webfetch": "deny",
+    "external_directory": "deny",
+    "bash": {
+      "*": "deny",
+      "php artisan *": "allow",
+      "php -l *": "allow",
+      "npm run build*": "allow",
+      "ls*": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "php artisan tinker*": "deny",
+      "php artisan db:wipe*": "deny"
+    }
+  }
+}
