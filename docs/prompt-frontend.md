@@ -36,3 +36,7 @@ Terakhir jalankan npm run build dan php artisan route:list --except-vendor, lalu
 
 | No | Prompt | Yang salah | Cara ketahuan | Perbaikan |
 |:--|:--|:--|:--|:--|
+| 1 | F2 | Filter lahan praktik memaksa nilai query menjadi teks, padahal `?q[]=x` berisi array | Membaca `PracticeSiteController` | Nilai yang bukan teks dianggap kosong; alamat itu menghasilkan 200 |
+| 2 | F2 | `welcome.blade.php` tidak terhapus karena perintah `rm` dilarang di `opencode.json` | Laporan akhir agen | Berkas dihapus manual, larangan `rm` tetap dipasang |
+| 3 | F2 | Halaman 403 dan 404 masih bawaan Laravel: berbahasa Inggris dan tanpa tautan kembali | Membuka halaman pengguna sebagai editor di browser | Ditambah tampilan 403, 404, 419, dan 500 dengan layout situs |
+| 4 | F2 | Panah menempel pada teks "Baca selengkapnya" dan "Lihat detail" | Tangkapan layar 360 px | Panah diberi jarak dengan `ml-1` |

@@ -11,5 +11,7 @@
         class="{{ $class }}"
     >
 @else
-    <span class="text-xs text-muted">Belum ada gambar</span>
+    <div {{ $attributes->merge(['class' => $class.' flex items-center justify-center bg-brand-soft px-2 text-center text-xs font-semibold text-brand']) }}>
+        Belum ada gambar
+    </div>
 @endif

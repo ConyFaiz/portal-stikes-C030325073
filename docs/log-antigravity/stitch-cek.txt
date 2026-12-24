@@ -5,7 +5,7 @@ Jangan membuat atau mengubah apa pun. (1) Tampilkan skema parameter tool generat
 JAWABAN
 ### 1. Skema Parameter Tool (`stitch`)
 
-#### `generate_screen_from_text` ([generate_screen_from_text.json](file:///C:/Users/muham/.gemini/antigravity-cli/mcp/stitch/generate_screen_from_text.json))
+#### `generate_screen_from_text` ([generate_screen_from_text.json](file:///C:/Users/<pengguna>/.gemini/antigravity-cli/mcp/stitch/generate_screen_from_text.json))
 
 | Parameter | Wajib? | Tipe | Nilai yang Diizinkan / Keterangan |
 | :--- | :---: | :--- | :--- |
@@ -15,7 +15,7 @@ JAWABAN
 | `deviceType` | Opsional | `string` (enum) | `DEVICE_TYPE_UNSPECIFIED`, `MOBILE`, `DESKTOP`, `TABLET`, `AGNOSTIC` |
 | `modelId` | Opsional | `string` (enum) | `MODEL_ID_UNSPECIFIED`, `GEMINI_3_8_FLASH`, `GEMINI_3_5_FLASH_LITE` |
 
-#### `edit_screens` ([edit_screens.json](file:///C:/Users/muham/.gemini/antigravity-cli/mcp/stitch/edit_screens.json))
+#### `edit_screens` ([edit_screens.json](file:///C:/Users/<pengguna>/.gemini/antigravity-cli/mcp/stitch/edit_screens.json))
 
 | Parameter | Wajib? | Tipe | Nilai yang Diizinkan / Keterangan |
 | :--- | :---: | :--- | :--- |

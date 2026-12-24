@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasUniqueSlug;
+use Database\Factories\PracticeSiteFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +19,7 @@ class PracticeSite extends Model
         'laboratorium' => 'Laboratorium',
     ];
 
-    /** @use HasFactory<\Database\Factories\PracticeSiteFactory> */
+    /** @use HasFactory<PracticeSiteFactory> */
     use HasFactory, HasUniqueSlug;
 
     protected $fillable = [

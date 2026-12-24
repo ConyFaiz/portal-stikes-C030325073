@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use Database\Factories\CampusProfileFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CampusProfile extends Model
 {
-    /** @use HasFactory<\Database\Factories\CampusProfileFactory> */
+    /** @use HasFactory<CampusProfileFactory> */
     use HasFactory;
 
     protected $fillable = [

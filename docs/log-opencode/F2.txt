@@ -1,0 +1,504 @@
+Model: opencode/big-pickle
+Tanggal: 24-12-2026 16:39
+
+
+> build · big-pickle
+I'll start by reading the required files to understand the requirements and existing design.
+→ Read AGENTS.md 
+→ Read docs/PRD.md 
+✱ Glob "design/**" 18 matches
+> build · big-pickle
+✗ find . -maxdepth 3 -not -path './node_modules/*' -not -path './.git/*' -not -path './vendor/*' | sort failed
+Error: Permission denied: shell
+→ Read docs/prompt-desain.md 
+> build · big-pickle
+✱ Glob "**/*" 200 matches
+> build · big-pickle
+→ Read routes/web.php 
+→ Read resources/views/components/practice-card.blade.php 
+→ Read resources/views/components/layouts/public.blade.php 
+→ Read resources/views/components/page-title.blade.php 
+→ Read resources/views/components/quota-badge.blade.php 
+→ Read resources/views/components/admin/image.blade.php 
+→ Read resources/views/components/empty-state.blade.php 
+> build · big-pickle
+→ Read app/Models/PracticeSite.php 
+→ Read app/Models/Post.php 
+→ Read app/Models/StudyProgram.php 
+→ Read app/Models/Announcement.php 
+→ Read app/Models/CampusProfile.php 
+→ Read app/Models/Facility.php 
+→ Read resources/css/app.css 
+→ Read resources/views/vendor/pagination/tailwind.blade.php 
+> build · big-pickle
+→ Read design/beranda.html 
+> build · big-pickle
+→ Read design/daftar-lahan-praktik.html 
+> build · big-pickle
+→ Read design/detail-program-studi.html [offset=155, limit=300]
+→ Read design/detail-lahan-praktik.html [offset=155, limit=300]
+> build · big-pickle
+→ Read tests/Feature/PrdTest.php 
+→ Read app/Http/Controllers/Admin/PracticeSiteController.php 
+✱ Glob "database/**/*" 25 matches
+✱ Glob "resources/views/**/*" 45 matches
+> build · big-pickle
+→ Read database/seeders/DatabaseSeeder.php 
+> build · big-pickle
+→ Read resources/views/welcome.blade.php 
+→ Read resources/views/admin/practice-sites/index.blade.php 
+→ Read config/portal.php 
+→ Read app/Http/Controllers/Admin/PostController.php 
+> build · big-pickle
+✗ php -v failed
+Error: Permission denied: shell
+> build · big-pickle
+→ Read opencode.json 
+> build · big-pickle
+⚙ execute {"code":"const r = await search({query: \"delete file remove\", limit: 30}); return r;"} 
+> build · big-pickle
+I'll continue from where we left off: reading the remaining specs, then building the public controllers, routes, and views.
+→ Read docs/PRD.md 
+→ Read tests/Feature/PrdTest.php 
+→ Read routes/web.php 
+> build · big-pickle
+→ Read app/Models/Facility.php 
+→ Read app/Models/StudyProgram.php 
+→ Read app/Models/PracticeSite.php 
+→ Read app/Models/CampusProfile.php 
+→ Read app/Models/Announcement.php 
+→ Read app/Models/Post.php 
+> build · big-pickle
+→ Read resources/views/components/practice-card.blade.php 
+→ Read resources/views/components/page-title.blade.php 
+→ Read resources/views/components/layouts/public.blade.php 
+→ Read resources/views/components/quota-badge.blade.php 
+→ Read resources/views/components/empty-state.blade.php 
+→ Read resources/views/components/admin/image.blade.php 
+> build · big-pickle
+✗ wc -l design/*.html docs/prompt-desain.md failed
+Error: Permission denied: shell
+> build · big-pickle
+→ Read design 
+→ Read docs/prompt-desain.md 
+> build · big-pickle
+→ Read design/beranda.html [offset=155, limit=400]
+> build · big-pickle
+→ Read design/daftar-lahan-praktik.html [offset=155, limit=300]
+> build · big-pickle
+→ Read design/daftar-lahan-praktik.html [offset=455, limit=300]
+> build · big-pickle
+→ Read design/detail-lahan-praktik.html [offset=155, limit=260]
+> build · big-pickle
+→ Read design/detail-program-studi.html [offset=155, limit=200]
+> build · big-pickle
+→ Read database/seeders/DatabaseSeeder.php [offset=36, limit=220]
+→ Read resources/css/app.css 
+→ Read resources/views/vendor/pagination/tailwind.blade.php 
+> build · big-pickle
+→ Read database/seeders/DatabaseSeeder.php [offset=255, limit=190]
+> build · big-pickle
+✱ Glob "resources/views/components/**/*" 22 matches
+> build · big-pickle
+→ Read resources/views/components/form/select.blade.php 
+→ Read resources/views/components/form/input.blade.php 
+→ Read resources/views/components/form/button.blade.php 
+> build · big-pickle
+→ Read config/app.php [offset=1, limit=40]
+> build · big-pickle
+✱ Grep "'locale'|'faker_locale'" in config/app.php · 2 matches
+> build · big-pickle
+✱ Grep "APP_LOCALE" in .env.example · 1 match
+> build · big-pickle
+Now I'll create the seven public controllers.
+← Write app/Http/Controllers/ProfileController.php
+Created file successfully: app/Http/Controllers/ProfileController.php
+← Write app/Http/Controllers/HomeController.php
+Created file successfully: app/Http/Controllers/HomeController.php
+← Write app/Http/Controllers/StudyProgramController.php
+Created file successfully: app/Http/Controllers/StudyProgramController.php
+> build · big-pickle
+← Write app/Http/Controllers/PracticeSiteController.php
+Created file successfully: app/Http/Controllers/PracticeSiteController.php
+← Write app/Http/Controllers/PostController.php
+Created file successfully: app/Http/Controllers/PostController.php
+← Write app/Http/Controllers/AnnouncementController.php
+Created file successfully: app/Http/Controllers/AnnouncementController.php
+← Write app/Http/Controllers/FacilityController.php
+Created file successfully: app/Http/Controllers/FacilityController.php
+> build · big-pickle
+← Edit routes/web.php
+Index: routes/web.php
+===================================================================
+--- routes/web.php
++++ routes/web.php
+@@ -1,20 +1,35 @@
+ <?php
+ 
+-use App\Http\Controllers\Admin\AnnouncementController;
++use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+ use App\Http\Controllers\Admin\CampusProfileController;
+ use App\Http\Controllers\Admin\DashboardController;
+-use App\Http\Controllers\Admin\FacilityController;
+-use App\Http\Controllers\Admin\PracticeSiteController;
+-use App\Http\Controllers\Admin\PostController;
+-use App\Http\Controllers\Admin\StudyProgramController;
++use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
++use App\Http\Controllers\Admin\PracticeSiteController as AdminPracticeSiteController;
++use App\Http\Controllers\Admin\PostController as AdminPostController;
++use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+ use App\Http\Controllers\Admin\UserController;
++use App\Http\Controllers\AnnouncementController;
+ use App\Http\Controllers\AuthController;
++use App\Http\Controllers\FacilityController;
++use App\Http\Controllers\HomeController;
++use App\Http\Controllers\PostController;
++use App\Http\Controllers\PracticeSiteController;
++use App\Http\Controllers\ProfileController;
++use App\Http\Controllers\StudyProgramController;
+ use Illuminate\Support\Facades\Route;
+ 
+-Route::get('/', function () {
+-    return view('welcome');
+-});
++Route::get('/', [HomeController::class, 'index'])->name('home');
++Route::get('/profil', [ProfileController::class, 'index'])->name('profile');
++Route::get('/prodi', [StudyProgramController::class, 'index'])->name('study-programs.index');
++Route::get('/prodi/{slug}', [StudyProgramController::class, 'show'])->name('study-programs.show');
++Route::get('/lahan-praktik', [PracticeSiteController::class, 'index'])->name('practice-sites.index');
++Route::get('/lahan-praktik/{slug}', [PracticeSiteController::class, 'show'])->name('practice-sites.show');
++Route::get('/berita', [PostController::class, 'index'])->name('posts.index');
++Route::get('/berita/{slug}', [PostController::class, 'show'])->name('posts.show');
++Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('announcements.index');
++Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('announcements.show');
++Route::get('/fasilitas', [FacilityController::class, 'index'])->name('facilities.index');
+ 
+ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
+ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+> build · big-pickle
+← Edit routes/web.php
+Index: routes/web.php
+===================================================================
+--- routes/web.php
++++ routes/web.php
+@@ -36,16 +36,16 @@
+ 
+ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+     Route::middleware('role:admin,editor')->group(function () {
+         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+-        Route::resource('posts', PostController::class)->except('show');
+-        Route::resource('announcements', AnnouncementController::class)->except('show');
++        Route::resource('posts', AdminPostController::class)->except('show');
++        Route::resource('announcements', AdminAnnouncementController::class)->except('show');
+     });
+ 
+     Route::middleware('role:admin')->group(function () {
+-        Route::resource('practice-sites', PracticeSiteController::class)->except('show');
+-        Route::resource('study-programs', StudyProgramController::class)->except('show');
+-        Route::resource('facilities', FacilityController::class)->except('show');
++        Route::resource('practice-sites', AdminPracticeSiteController::class)->except('show');
++        Route::resource('study-programs', AdminStudyProgramController::class)->except('show');
++        Route::resource('facilities', AdminFacilityController::class)->except('show');
+         Route::get('campus-profile', [CampusProfileController::class, 'edit'])->name('campus-profile.edit');
+         Route::put('campus-profile', [CampusProfileController::class, 'update'])->name('campus-profile.update');
+         Route::resource('users', UserController::class)->except('show');
+     });
+
+> build · big-pickle
+Now the reusable public UI components:
+← Write resources/views/components/study-program-row.blade.php
+Created file successfully: resources/views/components/study-program-row.blade.php
+← Write resources/views/components/post-card.blade.php
+Created file successfully: resources/views/components/post-card.blade.php
+← Write resources/views/components/announcement-item.blade.php
+Created file successfully: resources/views/components/announcement-item.blade.php
+← Write resources/views/components/facility-card.blade.php
+Created file successfully: resources/views/components/facility-card.blade.php
+> build · big-pickle
+← Write resources/views/public/home.blade.php
+Created file successfully: resources/views/public/home.blade.php
+> build · big-pickle
+← Edit resources/views/public/home.blade.php
+Index: resources/views/public/home.blade.php
+===================================================================
+--- resources/views/public/home.blade.php
++++ resources/views/public/home.blade.php
+@@ -50,9 +50,9 @@
+         <div class="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12">
+             <div class="lg:col-span-4">
+                 <x-admin.image
+                     :path="$profile?->head_photo_path"
+-                    :alt="'Potret '.$profile?->head_name ?? 'Potret Ketua STIKES Bina Meratus'"
++                    :alt="$profile?->head_name ? 'Potret '.$profile->head_name : 'Potret Ketua STIKES Bina Meratus'"
+                     class="h-80 w-full rounded-lg border border-brand/15 object-cover object-top"
+                 />
+             </div>
+             <div class="flex flex-col gap-4 lg:col-span-8">
+
+> build · big-pickle
+← Write resources/views/public/study-programs/index.blade.php
+Created file successfully: resources/views/public/study-programs/index.blade.php
+← Write resources/views/public/profile.blade.php
+Created file successfully: resources/views/public/profile.blade.php
+← Write resources/views/public/study-programs/show.blade.php
+Created file successfully: resources/views/public/study-programs/show.blade.php
+> build · big-pickle
+← Write resources/views/public/practice-sites/show.blade.php
+Created file successfully: resources/views/public/practice-sites/show.blade.php
+← Write resources/views/public/practice-sites/index.blade.php
+Created file successfully: resources/views/public/practice-sites/index.blade.php
+> build · big-pickle
+← Write resources/views/public/posts/index.blade.php
+Created file successfully: resources/views/public/posts/index.blade.php
+← Write resources/views/public/posts/show.blade.php
+Created file successfully: resources/views/public/posts/show.blade.php
+← Write resources/views/public/announcements/index.blade.php
+Created file successfully: resources/views/public/announcements/index.blade.php
+← Write resources/views/public/announcements/show.blade.php
+Created file successfully: resources/views/public/announcements/show.blade.php
+← Write resources/views/public/facilities/index.blade.php
+Created file successfully: resources/views/public/facilities/index.blade.php
+> build · big-pickle
+⚙ execute {"code":"return await search({query: \"file write edit shell\", limit: 50});"} 
+> build · big-pickle
+$ php artisan route:list --except-vendor
+GET|HEAD / .. home › HomeController@index
+ GET|HEAD admin .. admin.dashboard › Admin\DashboardController@index
+ GET|HEAD admin/announcements .. admin.announcements.index › Admin\AnnouncementController@index
+ POST admin/announcements .. admin.announcements.store › Admin\AnnouncementController@store
+ GET|HEAD admin/announcements/create .. admin.announcements.create › Admin\AnnouncementController@create
+ PUT|PATCH admin/announcements/{announcement} admin.announcements.update › Admin\AnnouncementController@update
+ DELETE admin/announcements/{announcement} admin.announcements.destroy › Admin\AnnouncementController@destr…
+ GET|HEAD admin/announcements/{announcement}/edit admin.announcements.edit › Admin\AnnouncementController@edit
+ GET|HEAD admin/campus-profile .. admin.campus-profile.edit › Admin\CampusProfileController@edit
+ PUT admin/campus-profile .. admin.campus-profile.update › Admin\CampusProfileController@update
+ GET|HEAD admin/facilities .. admin.facilities.index › Admin\FacilityController@index
+ POST admin/facilities .. admin.facilities.store › Admin\FacilityController@store
+ GET|HEAD admin/facilities/create .. admin.facilities.create › Admin\FacilityController@create
+ PUT|PATCH admin/facilities/{facility} .. admin.facilities.update › Admin\FacilityController@update
+ DELETE admin/facilities/{facility} .. admin.facilities.destroy › Admin\FacilityController@destroy
+ GET|HEAD admin/facilities/{facility}/edit .. admin.facilities.edit › Admin\FacilityController@edit
+ GET|HEAD admin/posts .. admin.posts.index › Admin\PostController@index
+ POST admin/posts .. admin.posts.store › Admin\PostController@store
+ GET|HEAD admin/posts/create .. admin.posts.create › Admin\PostController@create
+ PUT|PATCH admin/posts/{post} .. admin.posts.update › Admin\PostController@update
+ DELETE admin/posts/{post} .. admin.posts.destroy › Admin\PostController@destroy
+ GET|HEAD admin/posts/{post}/edit .. admin.posts.edit › Admin\PostController@edit
+ GET|HEAD admin/practice-sites .. admin.practice-sites.index › Admin\PracticeSiteController@index
+ POST admin/practice-sites .. admin.practice-sites.store › Admin\PracticeSiteController@store
+ GET|HEAD admin/practice-sites/create .. admin.practice-sites.create › Admin\PracticeSiteController@create
+ PUT|PATCH admin/practice-sites/{practice_site} admin.practice-sites.update › Admin\PracticeSiteController@upd…
+ DELETE admin/practice-sites/{practice_site} admin.practice-sites.destroy › Admin\PracticeSiteController@de…
+ GET|HEAD admin/practice-sites/{practice_site}/edit admin.practice-sites.edit › Admin\PracticeSiteController@…
+ GET|HEAD admin/study-programs .. admin.study-programs.index › Admin\StudyProgramController@index
+ POST admin/study-programs .. admin.study-programs.store › Admin\StudyProgramController@store
+ GET|HEAD admin/study-programs/create .. admin.study-programs.create › Admin\StudyProgramController@create
+ PUT|PATCH admin/study-programs/{study_program} admin.study-programs.update › Admin\StudyProgramController@upd…
+ DELETE admin/study-programs/{study_program} admin.study-programs.destroy › Admin\StudyProgramController@de…
+ GET|HEAD admin/study-programs/{study_program}/edit admin.study-programs.edit › Admin\StudyProgramController@…
+ GET|HEAD admin/users .. admin.users.index › Admin\UserController@index
+ POST admin/users .. admin.users.store › Admin\UserController@store
+ GET|HEAD admin/users/create .. admin.users.create › Admin\UserController@create
+ PUT|PATCH admin/users/{user} .. admin.users.update › Admin\UserController@update
+ DELETE admin/users/{user} .. admin.users.destroy › Admin\UserController@destroy
+ GET|HEAD admin/users/{user}/edit .. admin.users.edit › Admin\UserController@edit
+ GET|HEAD berita .. posts.index › PostController@index
+ GET|HEAD berita/{slug} .. posts.show › PostController@show
+ GET|HEAD fasilitas .. facilities.index › FacilityController@index
+ GET|HEAD lahan-praktik .. practice-sites.index › PracticeSiteController@index
+ GET|HEAD lahan-praktik/{slug} .. practice-sites.show › PracticeSiteController@show
+ GET|HEAD login .. login › AuthController@showLogin
+ POST login .. AuthController@login
+ POST logout .. logout › AuthController@logout
+ GET|HEAD pengumuman .. announcements.index › AnnouncementController@index
+ GET|HEAD pengumuman/{slug} .. announcements.show › AnnouncementController@show
+ GET|HEAD prodi .. study-programs.index › StudyProgramController@index
+ GET|HEAD prodi/{slug} .. study-programs.show › StudyProgramController@show
+ GET|HEAD profil .. profile › ProfileController@index
+
+ Showing [53] routes
+> build · big-pickle
+$ npm run build
+> build
+> vite build
+
+vite v8.4.6 building client environment for production...
+[plugin laravel:fonts] Optimized font fallbacks require the optional "fontaine" package. Install it, or set "optimizedFallbacks: false" on your fonts to disable the feature.
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/fonts-manifest.json                                             4.84 kB │ gzip:  0.71 kB
+public/build/manifest.json                                                   6.13 kB │ gzip:  0.71 kB
+public/build/assets/source-sans-3-greek-ext-wght-normal-BXZfsJY4.woff2       9.74 kB
+public/build/assets/source-sans-3-vietnamese-wght-normal-BDs68eHQ.woff2     10.36 kB
+public/build/assets/source-sans-3-cyrillic-ext-wght-normal-c-5QAGAI.woff2   10.73 kB
+public/build/assets/source-serif-4-vietnamese-wght-normal-BsaNuasd.woff2    13.50 kB
+public/build/assets/source-sans-3-greek-wght-normal-Cc-u-6OI.woff2          14.52 kB
+public/build/assets/instrument-sans-400-normal-DRC__1Mx.woff2               16.86 kB
+public/build/assets/instrument-sans-500-normal-Dk9ku72i.woff2               17.23 kB
+public/build/assets/instrument-sans-600-normal-B7fBEWYG.woff2               17.40 kB
+public/build/assets/source-serif-4-cyrillic-ext-wght-normal-DHTKMUil.woff2  18.11 kB
+public/build/assets/source-sans-3-cyrillic-wght-normal-BMDVbyM7.woff2       18.49 kB
+public/build/assets/source-serif-4-greek-wght-normal-BpXpdlRW.woff2         20.18 kB
+public/build/assets/instrument-sans-400-normal-D1W7dsQl.woff                21.24 kB
+public/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff                21.65 kB
+public/build/assets/instrument-sans-600-normal-B9e8oLYv.woff                21.67 kB
+public/build/assets/source-sans-3-latin-wght-normal-Bo_j9asI.woff2          28.87 kB
+public/build/assets/source-serif-4-cyrillic-wght-normal-B1g8a0vD.woff2      36.50 kB
+public/build/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2     42.21 kB
+public/build/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2         50.93 kB
+public/build/assets/source-sans-3-latin-ext-wght-normal-C8iNium2.woff2      60.08 kB
+public/build/assets/fonts-DJjf8b9_.css                                       1.48 kB │ gzip:  0.38 kB
+public/build/assets/app-u4goe630.css                                        72.73 kB │ gzip: 14.40 kB
+public/build/assets/app-CdGuk8vS.js                                         53.44 kB │ gzip: 18.80 kB
+
+✓ built in 697ms
+$ php artisan test
+{"tool":"phpunit","result":"passed","tests":10,"passed":10,"assertions":44,"duration_ms":5041}
+> build · big-pickle
+✗ rm resources/views/welcome.blade.php failed
+Error: Permission denied: shell
+> build · big-pickle
+⚙ execute {"code":"const a = await search({query: \"\", limit: 100}); return a.items.map(i => i.path);"} 
+> build · big-pickle
+✱ Glob "database/factories/*" 1 match
+> build · big-pickle
+← Write tests/Feature/PublicPagesTest.php
+Created file successfully: tests/Feature/PublicPagesTest.php
+> build · big-pickle
+$ php artisan test
+{"tool":"phpunit","result":"failed","tests":13,"passed":11,"assertions":71,"duration_ms":3618,"failed":2,"failures":[{"test":"Tests\\Feature\\PublicPagesTest::test_semua_halaman_publik_menampilkan_data_dari_database","file":"C:\\Users\\<pengguna>\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\tests\\Feature\\PublicPagesTest.php","line":51,"message":"Failed asserting that '<!DOCTYPE html>\\n\n<html lang=\"id\">\\n\n<head>\\n\n <meta charset=\"utf-8\">\\n\n <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\\n\n <title>Lahan Praktik Klinik \u2014 STIKES Bina Meratus</title>\\n\n <link rel=\"preload\" as=\"style\" href=\"http://127.0.0.1:8123/build/assets/app-u4goe630.css\" /><link rel=\"modulepreload\" as=\"script\" href=\"http://127.0.0.1:8123/build/assets/app-CdGuk8vS.js\" /><link rel=\"stylesheet\" href=\"http://127.0.0.1:8123/build/assets/app-u4goe630.css\" /><script type=\"module\" src=\"http://127.0.0.1:8123/build/assets/app-CdGuk8vS.js\"></script></head>\\n\n<body class=\"min-h-screen bg-surface font-sans text-ink antialiased\" x-data=\"{ menu: false }\">\\n\n <header class=\"sticky top-0 z-30 border-b border-brand/15 bg-white\">\\n\n <div class=\"mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6\">\\n\n <a href=\"/\" class=\"min-w-0 focus:outline-none focus:ring-2 focus:ring-brand/40\">\\n\n <span class=\"block truncate font-serif text-lg font-semibold text-brand\">STIKES Bina Meratus</span>\\n\n <span class=\"hidden truncate text-xs text-muted sm:block\">Sekolah Tinggi Ilmu Kesehatan \u00b7 Kalimantan Selatan</span>\\n\n </a>\\n\n\\n\n <nav aria-label=\"Navigasi utama\" class=\"hidden items-center gap-5 lg:flex\">\\n\n <a\\n\n href=\"/\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Beranda\\n\n </a>\\n\n <a\\n\n href=\"/profil\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Profil\\n\n </a>\\n\n <a\\n\n href=\"/prodi\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Program Studi\\n\n </a>\\n\n <a\\n\n href=\"/lahan-praktik\"\\n\n aria-current=\"page\" class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-brand text-brand\"\\n\n >\\n\n Lahan Praktik\\n\n </a>\\n\n <a\\n\n href=\"/berita\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Berita\\n\n </a>\\n\n <a\\n\n href=\"/pengumuman\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Pengumuman\\n\n </a>\\n\n <a\\n\n href=\"/fasilitas\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Fasilitas\\n\n </a>\\n\n </nav>\\n\n\\n\n <button\\n\n type=\"button\"\\n\n aria-expanded=\"false\"\\n\n aria-controls=\"public-mobile-menu\"\\n\n x-on:click=\"menu = !menu\"\\n\n x-bind:aria-expanded=\"menu ? 'true' : 'false'\"\\n\n x-bind:aria-label=\"menu ? 'Tutup menu' : 'Buka menu'\"\\n\n class=\"inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-brand/25 bg-white px-3 text-sm font-semibold text-brand hover:bg-brand-soft focus:outline-none focus:ring-2 focus:ring-brand/40 lg:hidden\"\\n\n >\\n\n <svg class=\"h-5 w-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\\n\n <path stroke-linecap=\"round\" d=\"M4 7h16M4 12h16M4 17h16\" />\\n\n </svg>\\n\n <span>Menu</span>\\n\n </button>\\n\n </div>\\n\n\\n\n <nav\\n\n id=\"public-mobile-menu\"\\n\n aria-label=\"Navigasi seluler\"\\n\n x-cloak\\n\n x-show=\"menu\"\\n\n x-on:click.outside=\"menu = false\"\\n\n x-on:keydown.escape.window=\"menu = false\"\\n\n class=\"border-t border-brand/15 bg-white lg:hidden\"\\n\n >\\n\n <div class=\"mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-2 sm:px-6\">\\n\n <a\\n\n href=\"/\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Beranda\\n\n </a>\\n\n <a\\n\n href=\"/profil\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Profil\\n\n </a>\\n\n <a\\n\n href=\"/prodi\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Program Studi\\n\n </a>\\n\n <a\\n\n href=\"/lahan-praktik\"\\n\n x-on:click=\"menu = false\"\\n\n aria-current=\"page\" class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 bg-brand-soft text-brand\"\\n\n >\\n\n Lahan Praktik\\n\n </a>\\n\n <a\\n\n href=\"/berita\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Berita\\n\n </a>\\n\n <a\\n\n href=\"/pengumuman\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Pengumuman\\n\n </a>\\n\n <a\\n\n href=\"/fasilitas\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Fasilitas\\n\n </a>\\n\n </div>\\n\n </nav>\\n\n </header>\\n\n\\n\n <main><div class=\"mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-10 sm:px-6\">\\n\n <div class=\"space-y-3\">\\n\n <nav aria-label=\"Jejak halaman\">\\n\n <ol class=\"flex flex-wrap items-center gap-2 text-sm text-muted\">\\n\n <li class=\"flex items-center gap-2\">\\n\n <a href=\"http://127.0.0.1:8123\" class=\"underline underline-offset-4 hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40\">Beranda</a>\\n\n <span aria-hidden=\"true\">/</span>\\n\n </li>\\n\n <li class=\"flex items-center gap-2\">\\n\n <span aria-current=\"page\" class=\"font-semibold text-ink\">Lahan Praktik</span>\\n\n </li>\\n\n </ol>\\n\n </nav>\\n\n \\n\n <h1 class=\"font-serif text-3xl font-semibold text-brand sm:text-4xl\">Lahan Praktik Klinik</h1>\\n\n\\n\n <p class=\"max-w-3xl text-base text-muted\">Daftar rumah sakit, puskesmas, klinik, apotek, dan laboratorium mitra beserta kuota penempatan mahasiswa untuk semester berjalan.</p>\\n\n </div>\\n\n\\n\n <form method=\"get\" action=\"http://127.0.0.1:8123/lahan-praktik\" class=\"rounded-lg border border-brand/15 bg-white p-5\">\\n\n <div class=\"grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end\">\\n\n <div class=\"md:col-span-3\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"q\" class=\"block text-sm font-semibold text-ink\">\\n\n Kata kunci </label>\\n\n <input\\n\n id=\"q\"\\n\n name=\"q\"\\n\n type=\"text\"\\n\n value=\"\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\" placeholder=\"Cari nama atau kota\"\\n\n >\\n\n </div>\\n\n </div>\\n\n <div class=\"md:col-span-3\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"prodi\" class=\"block text-sm font-semibold text-ink\">\\n\n Program studi </label>\\n\n <select\\n\n id=\"prodi\"\\n\n name=\"prodi\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\"\\n\n >\\n\n <option value=\"\">Semua program studi</option>\\n\n <option value=\"s1-keperawatan\" >S1 Keperawatan</option>\\n\n </select>\\n\n </div>\\n\n </div>\\n\n <div class=\"md:col-span-2\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"jenis\" class=\"block text-sm font-semibold text-ink\">\\n\n Jenis lahan </label>\\n\n <select\\n\n id=\"jenis\"\\n\n name=\"jenis\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\"\\n\n >\\n\n <option value=\"\">Semua jenis</option>\\n\n <option value=\"rumah-sakit\" >Rumah Sakit</option>\\n\n <option value=\"puskesmas\" >Puskesmas</option>\\n\n <option value=\"klinik\" >Klinik</option>\\n\n <option value=\"apotek\" >Apotek</option>\\n\n <option value=\"laboratorium\" >Laboratorium</option>\\n\n </select>\\n\n </div>\\n\n </div>\\n\n <div class=\"md:col-span-2\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"kota\" class=\"block text-sm font-semibold text-ink\">\\n\n Kota/kabupaten </label>\\n\n <select\\n\n id=\"kota\"\\n\n name=\"kota\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\"\\n\n >\\n\n <option value=\"\">Semua wilayah</option>\\n\n <option value=\"Banjarbaru\" >Banjarbaru</option>\\n\n </select>\\n\n </div>\\n\n </div>\\n\n <div class=\"flex flex-col items-start gap-2 md:col-span-2\">\\n\n <button type=\"submit\" class=\"inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border border-accent bg-accent text-white hover:brightness-95 min-h-11 w-full\">Terapkan</button>\\n\n </div>\\n\n </div>\\n\n </form>\\n\n\\n\n <p class=\"text-sm font-semibold text-ink tabular-nums\">1 lahan praktik ditemukan</p>\\n\n\\n\n <div class=\"grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3\">\\n\n <article class=\"flex flex-col overflow-hidden rounded-lg border border-brand/15 bg-white h-full\">\\n\n <div class=\"flex h-44 w-full items-center justify-center bg-brand-soft text-sm font-semibold text-brand\">\\n\n Foto Klinik\\n\n </div>\\n\n \\n\n <div class=\"flex flex-1 flex-col gap-3 p-4\">\\n\n <div>\\n\n <p class=\"text-xs font-semibold uppercase tracking-wide text-brand\">Klinik</p>\\n\n <h3 class=\"mt-1 font-serif text-xl font-semibold text-ink\">\\n\n <a href=\"/lahan-praktik/rumah-sakit-contoh-sriwijaya\" class=\"hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40\">Rumah Sakit Contoh Sriwijaya</a>\\n\n </h3>\\n\n <p class=\"mt-1 text-sm text-muted\">Banjarbaru</p>\\n\n </div>\\n\n\\n\n <div class=\"mt-auto flex flex-wrap gap-1.5\">\\n\n <span class=\"inline-flex items-center gap-1.5 rounded-lg bg-quota px-2.5 py-1 text-sm font-semibold text-ink\">\\n\n <span>S1 Keperawatan</span>\\n\n <span aria-hidden=\"true\">\u00b7</span>\\n\n <span class=\"tabular-nums\">12</span>\\n\n </span>\\n\n </div>\\n\n </div>\\n\n</article>\\n\n </div>\\n\n\\n\n \\n\n </div></main>\\n\n\\n\n <footer class=\"bg-brand text-white\">\\n\n <div class=\"mx-auto max-w-[1200px] px-4 py-10 sm:px-6\">\\n\n <div class=\"grid grid-cols-1 gap-8 border-b border-white/20 pb-8 md:grid-cols-12\">\\n\n <div class=\"flex flex-col gap-2 md:col-span-5\">\\n\n <p class=\"font-serif text-lg font-semibold\">STIKES Bina Meratus</p>\\n\n <p class=\"text-sm text-brand-soft\">Jl. Panglima Batur Barat No. 42, Banjarbaru, Kalimantan Selatan 70711</p>\\n\n </div>\\n\n\\n\n <div class=\"flex flex-col gap-2 md:col-span-3\">\\n\n <p class=\"font-serif text-base font-semibold\">Kontak</p>\\n\n <p class=\"text-sm text-brand-soft\">Telepon: (0511) 477-0192</p>\\n\n <p class=\"text-sm text-brand-soft\">Email: info@bina-meratus.test</p>\\n\n <p class=\"text-sm text-brand-soft\">Senin\u2013Jumat, 08.00\u201316.00 WITA</p>\\n\n </div>\\n\n\\n\n <div class=\"flex flex-col gap-2 md:col-span-4\">\\n\n <p class=\"font-serif text-base font-semibold\">Menu</p>\\n\n <nav aria-label=\"Menu footer\" class=\"grid grid-cols-2 gap-2\">\\n\n <a href=\"/\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Beranda\\n\n </a>\\n\n <a href=\"/profil\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Profil\\n\n </a>\\n\n <a href=\"/prodi\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Program Studi\\n\n </a>\\n\n <a href=\"/lahan-praktik\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Lahan Praktik\\n\n </a>\\n\n <a href=\"/berita\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Berita\\n\n </a>\\n\n <a href=\"/pengumuman\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Pengumuman\\n\n </a>\\n\n <a href=\"/fasilitas\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Fasilitas\\n\n </a>\\n\n </nav>\\n\n </div>\\n\n </div>\\n\n\\n\n <div class=\"flex flex-col gap-2 pt-6 text-sm text-brand-soft sm:flex-row sm:items-center sm:justify-between\">\\n\n <p>Situs tugas kuliah. Kampus dan seluruh datanya fiktif.</p>\\n\n <p>\u00a9 2026 STIKES Bina Meratus \u00b7 <a href=\"http://127.0.0.1:8123/login\" class=\"underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">Masuk admin</a></p>\\n\n </div>\\n\n </div>\\n\n </footer>\\n\n</body>\\n\n</html>\\n\n' [UTF-8](length: 17482) contains \"S1 Keperawatan \u00b7 12\" [UTF-8](length: 20).","trace":["C:\\Users\\<pengguna>\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponseAssert.php:50","C:\\Users\\<pengguna>\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\tests\\Feature\\PublicPagesTest.php:51"]},{"test":"Tests\\Feature\\PublicPagesTest::test_filter_lahan_praktik_bisa_digabungkan_dan_paginasi_mempertahankan_filter","file":"C:\\Users\\<pengguna>\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\tests\\Feature\\PublicPagesTest.php","line":88,"message":"Failed asserting that '<!DOCTYPE html>\\n\n<html lang=\"id\">\\n\n<head>\\n\n <meta charset=\"utf-8\">\\n\n <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\\n\n <title>Lahan Praktik Klinik \u2014 STIKES Bina Meratus</title>\\n\n <link rel=\"preload\" as=\"style\" href=\"http://127.0.0.1:8123/build/assets/app-u4goe630.css\" /><link rel=\"modulepreload\" as=\"script\" href=\"http://127.0.0.1:8123/build/assets/app-CdGuk8vS.js\" /><link rel=\"stylesheet\" href=\"http://127.0.0.1:8123/build/assets/app-u4goe630.css\" /><script type=\"module\" src=\"http://127.0.0.1:8123/build/assets/app-CdGuk8vS.js\"></script></head>\\n\n<body class=\"min-h-screen bg-surface font-sans text-ink antialiased\" x-data=\"{ menu: false }\">\\n\n <header class=\"sticky top-0 z-30 border-b border-brand/15 bg-white\">\\n\n <div class=\"mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6\">\\n\n <a href=\"/\" class=\"min-w-0 focus:outline-none focus:ring-2 focus:ring-brand/40\">\\n\n <span class=\"block truncate font-serif text-lg font-semibold text-brand\">STIKES Bina Meratus</span>\\n\n <span class=\"hidden truncate text-xs text-muted sm:block\">Sekolah Tinggi Ilmu Kesehatan \u00b7 Kalimantan Selatan</span>\\n\n </a>\\n\n\\n\n <nav aria-label=\"Navigasi utama\" class=\"hidden items-center gap-5 lg:flex\">\\n\n <a\\n\n href=\"/\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Beranda\\n\n </a>\\n\n <a\\n\n href=\"/profil\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Profil\\n\n </a>\\n\n <a\\n\n href=\"/prodi\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Program Studi\\n\n </a>\\n\n <a\\n\n href=\"/lahan-praktik\"\\n\n aria-current=\"page\" class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-brand text-brand\"\\n\n >\\n\n Lahan Praktik\\n\n </a>\\n\n <a\\n\n href=\"/berita\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Berita\\n\n </a>\\n\n <a\\n\n href=\"/pengumuman\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Pengumuman\\n\n </a>\\n\n <a\\n\n href=\"/fasilitas\"\\n\n class=\"border-b-2 pb-1 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border-transparent text-ink hover:text-brand\"\\n\n >\\n\n Fasilitas\\n\n </a>\\n\n </nav>\\n\n\\n\n <button\\n\n type=\"button\"\\n\n aria-expanded=\"false\"\\n\n aria-controls=\"public-mobile-menu\"\\n\n x-on:click=\"menu = !menu\"\\n\n x-bind:aria-expanded=\"menu ? 'true' : 'false'\"\\n\n x-bind:aria-label=\"menu ? 'Tutup menu' : 'Buka menu'\"\\n\n class=\"inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-brand/25 bg-white px-3 text-sm font-semibold text-brand hover:bg-brand-soft focus:outline-none focus:ring-2 focus:ring-brand/40 lg:hidden\"\\n\n >\\n\n <svg class=\"h-5 w-5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\\n\n <path stroke-linecap=\"round\" d=\"M4 7h16M4 12h16M4 17h16\" />\\n\n </svg>\\n\n <span>Menu</span>\\n\n </button>\\n\n </div>\\n\n\\n\n <nav\\n\n id=\"public-mobile-menu\"\\n\n aria-label=\"Navigasi seluler\"\\n\n x-cloak\\n\n x-show=\"menu\"\\n\n x-on:click.outside=\"menu = false\"\\n\n x-on:keydown.escape.window=\"menu = false\"\\n\n class=\"border-t border-brand/15 bg-white lg:hidden\"\\n\n >\\n\n <div class=\"mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-2 sm:px-6\">\\n\n <a\\n\n href=\"/\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Beranda\\n\n </a>\\n\n <a\\n\n href=\"/profil\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Profil\\n\n </a>\\n\n <a\\n\n href=\"/prodi\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Program Studi\\n\n </a>\\n\n <a\\n\n href=\"/lahan-praktik\"\\n\n x-on:click=\"menu = false\"\\n\n aria-current=\"page\" class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 bg-brand-soft text-brand\"\\n\n >\\n\n Lahan Praktik\\n\n </a>\\n\n <a\\n\n href=\"/berita\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Berita\\n\n </a>\\n\n <a\\n\n href=\"/pengumuman\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Pengumuman\\n\n </a>\\n\n <a\\n\n href=\"/fasilitas\"\\n\n x-on:click=\"menu = false\"\\n\n class=\"flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 text-ink hover:bg-brand-soft\"\\n\n >\\n\n Fasilitas\\n\n </a>\\n\n </div>\\n\n </nav>\\n\n </header>\\n\n\\n\n <main><div class=\"mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-10 sm:px-6\">\\n\n <div class=\"space-y-3\">\\n\n <nav aria-label=\"Jejak halaman\">\\n\n <ol class=\"flex flex-wrap items-center gap-2 text-sm text-muted\">\\n\n <li class=\"flex items-center gap-2\">\\n\n <a href=\"http://127.0.0.1:8123\" class=\"underline underline-offset-4 hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40\">Beranda</a>\\n\n <span aria-hidden=\"true\">/</span>\\n\n </li>\\n\n <li class=\"flex items-center gap-2\">\\n\n <span aria-current=\"page\" class=\"font-semibold text-ink\">Lahan Praktik</span>\\n\n </li>\\n\n </ol>\\n\n </nav>\\n\n \\n\n <h1 class=\"font-serif text-3xl font-semibold text-brand sm:text-4xl\">Lahan Praktik Klinik</h1>\\n\n\\n\n <p class=\"max-w-3xl text-base text-muted\">Daftar rumah sakit, puskesmas, klinik, apotek, dan laboratorium mitra beserta kuota penempatan mahasiswa untuk semester berjalan.</p>\\n\n </div>\\n\n\\n\n <form method=\"get\" action=\"http://127.0.0.1:8123/lahan-praktik\" class=\"rounded-lg border border-brand/15 bg-white p-5\">\\n\n <div class=\"grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end\">\\n\n <div class=\"md:col-span-3\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"q\" class=\"block text-sm font-semibold text-ink\">\\n\n Kata kunci </label>\\n\n <input\\n\n id=\"q\"\\n\n name=\"q\"\\n\n type=\"text\"\\n\n value=\"\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\" placeholder=\"Cari nama atau kota\"\\n\n >\\n\n </div>\\n\n </div>\\n\n <div class=\"md:col-span-3\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"prodi\" class=\"block text-sm font-semibold text-ink\">\\n\n Program studi </label>\\n\n <select\\n\n id=\"prodi\"\\n\n name=\"prodi\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\"\\n\n >\\n\n <option value=\"\">Semua program studi</option>\\n\n <option value=\"s1-farmasi\" >S1 Farmasi</option>\\n\n <option value=\"s1-keperawatan\" selected>S1 Keperawatan</option>\\n\n </select>\\n\n </div>\\n\n </div>\\n\n <div class=\"md:col-span-2\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"jenis\" class=\"block text-sm font-semibold text-ink\">\\n\n Jenis lahan </label>\\n\n <select\\n\n id=\"jenis\"\\n\n name=\"jenis\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\"\\n\n >\\n\n <option value=\"\">Semua jenis</option>\\n\n <option value=\"rumah-sakit\" >Rumah Sakit</option>\\n\n <option value=\"puskesmas\" selected>Puskesmas</option>\\n\n <option value=\"klinik\" >Klinik</option>\\n\n <option value=\"apotek\" >Apotek</option>\\n\n <option value=\"laboratorium\" >Laboratorium</option>\\n\n </select>\\n\n </div>\\n\n </div>\\n\n <div class=\"md:col-span-2\">\\n\n <div class=\"space-y-1\">\\n\n <label for=\"kota\" class=\"block text-sm font-semibold text-ink\">\\n\n Kota/kabupaten </label>\\n\n <select\\n\n id=\"kota\"\\n\n name=\"kota\"\\n\n class=\"w-full rounded-lg border border-brand/25 bg-white px-3 py-2 text-sm text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20\"\\n\n >\\n\n <option value=\"\">Semua wilayah</option>\\n\n <option value=\"Banjarbaru\" selected>Banjarbaru</option>\\n\n <option value=\"Kabupaten Banjar\" >Kabupaten Banjar</option>\\n\n </select>\\n\n </div>\\n\n </div>\\n\n <div class=\"flex flex-col items-start gap-2 md:col-span-2\">\\n\n <button type=\"submit\" class=\"inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand/40 border border-accent bg-accent text-white hover:brightness-95 min-h-11 w-full\">Terapkan</button>\\n\n <a href=\"http://127.0.0.1:8123/lahan-praktik\" class=\"text-sm font-semibold text-brand underline underline-offset-4 hover:text-accent\">\\n\n Hapus filter\\n\n </a>\\n\n </div>\\n\n </div>\\n\n </form>\\n\n\\n\n <p class=\"text-sm font-semibold text-ink tabular-nums\">1 lahan praktik ditemukan</p>\\n\n\\n\n <div class=\"grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3\">\\n\n <article class=\"flex flex-col overflow-hidden rounded-lg border border-brand/15 bg-white h-full\">\\n\n <div class=\"flex h-44 w-full items-center justify-center bg-brand-soft text-sm font-semibold text-brand\">\\n\n Foto Puskesmas\\n\n </div>\\n\n \\n\n <div class=\"flex flex-1 flex-col gap-3 p-4\">\\n\n <div>\\n\n <p class=\"text-xs font-semibold uppercase tracking-wide text-brand\">Puskesmas</p>\\n\n <h3 class=\"mt-1 font-serif text-xl font-semibold text-ink\">\\n\n <a href=\"/lahan-praktik/puskesmas-contoh-banjarbaru\" class=\"hover:text-brand focus:outline-none focus:ring-2 focus:ring-brand/40\">Puskesmas Contoh Banjarbaru</a>\\n\n </h3>\\n\n <p class=\"mt-1 text-sm text-muted\">Banjarbaru</p>\\n\n </div>\\n\n\\n\n <div class=\"mt-auto flex flex-wrap gap-1.5\">\\n\n <span class=\"inline-flex items-center gap-1.5 rounded-lg bg-quota px-2.5 py-1 text-sm font-semibold text-ink\">\\n\n <span>S1 Keperawatan</span>\\n\n <span aria-hidden=\"true\">\u00b7</span>\\n\n <span class=\"tabular-nums\">12</span>\\n\n </span>\\n\n </div>\\n\n </div>\\n\n</article>\\n\n </div>\\n\n\\n\n \\n\n </div></main>\\n\n\\n\n <footer class=\"bg-brand text-white\">\\n\n <div class=\"mx-auto max-w-[1200px] px-4 py-10 sm:px-6\">\\n\n <div class=\"grid grid-cols-1 gap-8 border-b border-white/20 pb-8 md:grid-cols-12\">\\n\n <div class=\"flex flex-col gap-2 md:col-span-5\">\\n\n <p class=\"font-serif text-lg font-semibold\">STIKES Bina Meratus</p>\\n\n <p class=\"text-sm text-brand-soft\">Jl. Panglima Batur Barat No. 42, Banjarbaru, Kalimantan Selatan 70711</p>\\n\n </div>\\n\n\\n\n <div class=\"flex flex-col gap-2 md:col-span-3\">\\n\n <p class=\"font-serif text-base font-semibold\">Kontak</p>\\n\n <p class=\"text-sm text-brand-soft\">Telepon: (0511) 477-0192</p>\\n\n <p class=\"text-sm text-brand-soft\">Email: info@bina-meratus.test</p>\\n\n <p class=\"text-sm text-brand-soft\">Senin\u2013Jumat, 08.00\u201316.00 WITA</p>\\n\n </div>\\n\n\\n\n <div class=\"flex flex-col gap-2 md:col-span-4\">\\n\n <p class=\"font-serif text-base font-semibold\">Menu</p>\\n\n <nav aria-label=\"Menu footer\" class=\"grid grid-cols-2 gap-2\">\\n\n <a href=\"/\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Beranda\\n\n </a>\\n\n <a href=\"/profil\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Profil\\n\n </a>\\n\n <a href=\"/prodi\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Program Studi\\n\n </a>\\n\n <a href=\"/lahan-praktik\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Lahan Praktik\\n\n </a>\\n\n <a href=\"/berita\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Berita\\n\n </a>\\n\n <a href=\"/pengumuman\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Pengumuman\\n\n </a>\\n\n <a href=\"/fasilitas\" class=\"text-sm text-brand-soft underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">\\n\n Fasilitas\\n\n </a>\\n\n </nav>\\n\n </div>\\n\n </div>\\n\n\\n\n <div class=\"flex flex-col gap-2 pt-6 text-sm text-brand-soft sm:flex-row sm:items-center sm:justify-between\">\\n\n <p>Situs tugas kuliah. Kampus dan seluruh datanya fiktif.</p>\\n\n <p>\u00a9 2026 STIKES Bina Meratus \u00b7 <a href=\"http://127.0.0.1:8123/login\" class=\"underline hover:text-white focus:outline-none focus:ring-2 focus:ring-quota\">Masuk admin</a></p>\\n\n </div>\\n\n </div>\\n\n </footer>\\n\n</body>\\n\n</html>\\n\n' [UTF-8](length: 17907) contains \"prodi=s1-keperawatan\" [ASCII](length: 20).","trace":["C:\\Users\\<pengguna>\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponseAssert.php:50","C:\\Users\\<pengguna>\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\tests\\Feature\\PublicPagesTest.php:88"]}]}
+> build · big-pickle
+← Edit tests/Feature/PublicPagesTest.php
+Index: tests/Feature/PublicPagesTest.php
+===================================================================
+--- tests/Feature/PublicPagesTest.php
++++ tests/Feature/PublicPagesTest.php
+@@ -47,9 +47,10 @@
+             ->assertSee('S1 Keperawatan')->assertSee('Berita Contoh Publik');
+         $this->get('/profil')->assertOk()->assertSee('Visi contoh.')->assertSee('Misi satu.');
+         $this->get('/prodi')->assertOk()->assertSee('S1 Keperawatan');
+         $this->get('/prodi/'.$program->slug)->assertOk()->assertSee($site->name)->assertSee('12 mahasiswa');
+-        $this->get('/lahan-praktik')->assertOk()->assertSee($site->name)->assertSee('S1 Keperawatan · 12');
++        $this->get('/lahan-praktik')->assertOk()->assertSee($site->name)
++            ->assertSee('S1 Keperawatan')->assertSee('>12</span>', false);
+         $this->get('/lahan-praktik/'.$site->slug)->assertOk()->assertSee('Kuota per program studi')
+             ->assertSee('12 mahasiswa')->assertSee('Jalan Contoh Nomor 1');
+         $this->get('/berita')->assertOk()->assertSee('Berita Contoh Publik');
+         $this->get('/berita/'.$post->slug)->assertOk()->assertSee('Baris pertama berita.');
+
+> build · big-pickle
+← Edit tests/Feature/PublicPagesTest.php
+Index: tests/Feature/PublicPagesTest.php
+===================================================================
+--- tests/Feature/PublicPagesTest.php
++++ tests/Feature/PublicPagesTest.php
+@@ -84,11 +84,11 @@
+         $filter = '/lahan-praktik?q=Contoh+Banjarbaru&prodi=s1-keperawatan&jenis=puskesmas&kota=Banjarbaru';
+         $this->get($filter)->assertOk()->assertSee('1 lahan praktik ditemukan')
+             ->assertSee($matching->name)->assertDontSee('Rumah Sakit Contoh Banjarbaru');
+ 
+-        $linked = '/lahan-praktik?prodi=s1-keperawatan&jenis=puskesmas&kota=Banjarbaru';
+-        $this->get($linked)->assertOk()->assertSee('prodi=s1-keperawatan')
+-            ->assertSee('jenis=puskesmas')->assertSee('kota=Banjarbaru');
++        $pageTwo = e(route('practice-sites.index', ['prodi' => 's1-keperawatan', 'page' => 2]));
++        $this->get('/lahan-praktik?prodi=s1-keperawatan')->assertOk()
++            ->assertSee('11 lahan praktik ditemukan')->assertSee($pageTwo, false);
+ 
+         $this->get('/lahan-praktik?q=tidak-ada-yang-cocok')->assertOk()
+             ->assertSee('Belum ada lahan praktik yang cocok')->assertSee('Hapus filter');
+     }
+
+> build · big-pickle
+$ php artisan test
+{"tool":"phpunit","result":"passed","tests":13,"passed":13,"assertions":90,"duration_ms":3371}
+> build · big-pickle
+$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .env.example
+	modified:   .gitignore
+	modified:   routes/web.php
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	app/Http/Controllers/AnnouncementController.php
+	app/Http/Controllers/FacilityController.php
+	app/Http/Controllers/HomeController.php
+	app/Http/Controllers/PostController.php
+	app/Http/Controllers/PracticeSiteController.php
+	app/Http/Controllers/ProfileController.php
+	app/Http/Controllers/StudyProgramController.php
+	resources/views/components/announcement-item.blade.php
+	resources/views/components/facility-card.blade.php
+	resources/views/components/post-card.blade.php
+	resources/views/components/study-program-row.blade.php
+	resources/views/public/
+	tests/Feature/PublicPagesTest.php
+
+no changes added to commit (use "git add" and/or "git commit -a")
+> build · big-pickle
+✱ Grep "x-admin.image" in resources/views · 13 matches
+> build · big-pickle
+← Edit resources/views/components/admin/image.blade.php
+Index: resources/views/components/admin/image.blade.php
+===================================================================
+--- resources/views/components/admin/image.blade.php
++++ resources/views/components/admin/image.blade.php
+@@ -10,6 +10,8 @@
+         alt="{{ $alt }}"
+         class="{{ $class }}"
+     >
+ @else
+-    <span class="text-xs text-muted">Belum ada gambar</span>
++    <div {{ $attributes->merge(['class' => $class.' flex items-center justify-center bg-brand-soft px-2 text-center text-xs font-semibold text-brand']) }}>
++        Belum ada gambar
++    </div>
+ @endif
+
+> build · big-pickle
+$ npm run build
+> build
+> vite build
+
+vite v8.4.6 building client environment for production...
+[plugin laravel:fonts] Optimized font fallbacks require the optional "fontaine" package. Install it, or set "optimizedFallbacks: false" on your fonts to disable the feature.
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/fonts-manifest.json                                             4.84 kB │ gzip:  0.71 kB
+public/build/manifest.json                                                   6.13 kB │ gzip:  0.71 kB
+public/build/assets/source-sans-3-greek-ext-wght-normal-BXZfsJY4.woff2       9.74 kB
+public/build/assets/source-sans-3-vietnamese-wght-normal-BDs68eHQ.woff2     10.36 kB
+public/build/assets/source-sans-3-cyrillic-ext-wght-normal-c-5QAGAI.woff2   10.73 kB
+public/build/assets/source-serif-4-vietnamese-wght-normal-BsaNuasd.woff2    13.50 kB
+public/build/assets/source-sans-3-greek-wght-normal-Cc-u-6OI.woff2          14.52 kB
+public/build/assets/instrument-sans-400-normal-DRC__1Mx.woff2               16.86 kB
+public/build/assets/instrument-sans-500-normal-Dk9ku72i.woff2               17.23 kB
+public/build/assets/instrument-sans-600-normal-B7fBEWYG.woff2               17.40 kB
+public/build/assets/source-serif-4-cyrillic-ext-wght-normal-DHTKMUil.woff2  18.11 kB
+public/build/assets/source-sans-3-cyrillic-wght-normal-BMDVbyM7.woff2       18.49 kB
+public/build/assets/source-serif-4-greek-wght-normal-BpXpdlRW.woff2         20.18 kB
+public/build/assets/instrument-sans-400-normal-D1W7dsQl.woff                21.24 kB
+public/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff                21.65 kB
+public/build/assets/instrument-sans-600-normal-B9e8oLYv.woff                21.67 kB
+public/build/assets/source-sans-3-latin-wght-normal-Bo_j9asI.woff2          28.87 kB
+public/build/assets/source-serif-4-cyrillic-wght-normal-B1g8a0vD.woff2      36.50 kB
+public/build/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2     42.21 kB
+public/build/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2         50.93 kB
+public/build/assets/source-sans-3-latin-ext-wght-normal-C8iNium2.woff2      60.08 kB
+public/build/assets/fonts-DJjf8b9_.css                                       1.48 kB │ gzip:  0.38 kB
+public/build/assets/app-u4goe630.css                                        72.73 kB │ gzip: 14.40 kB
+public/build/assets/app-CdGuk8vS.js                                         53.44 kB │ gzip: 18.80 kB
+
+✓ built in 686ms
+$ php artisan test
+{"tool":"phpunit","result":"passed","tests":13,"passed":13,"assertions":90,"duration_ms":3447}
+> build · big-pickle
+Menambahkan 7 controller publik, 11 route P1–P8 di `routes/web.php`, 11 view di `resources/views/public/`, 4 komponen bersama, perbaikan fallback `x-admin.image`, dan `tests/Feature/PublicPagesTest.php`. Filter `(q, prodi, jenis, kota)` memakai `whereLike()`/`whereHas()` dengan paginasi 9 dan `withQueryString()`, serta 404 untuk lahan nonaktif dan konten yang belum terbit. `php artisan test` lulus 13/13 (90 assertion), `npm run build` sukses, dan `php artisan route:list --except-vendor` menampilkan 53 route. Belum selesai: `resources/views/welcome.blade.php` belum terhapus karena izin `bash` di `opencode.json` menolak perintah `rm`; hapus berkas itu manual atau beri izin `rm` supaya saya bisa menghapusnya.

@@ -287,7 +287,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Pendaftaran Praktik Klinik Mahasiswa Tahun 2026',
                 'excerpt' => 'Mahasiswa dapat memilih lahan praktik sesuai program studi melalui portal kampus.',
                 'body' => "Pendaftaran praktik klinik untuk mahasiswa dibuka melalui portal kampus.\n\nKoordinator prodi mengimbau mahasiswa memeriksa kuota tiap prodi sebelum mengajukan pilihan lahan praktik.",
-                'cover' => 'hero',
+                'cover' => 'rumah-sakit',
                 'author' => 'editor',
                 'days_ago' => 2,
             ],
@@ -406,7 +406,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Laboratorium Farmasi', 'description' => 'Ruang praktik racikan obat, penimbangan bahan, dan konseling farmasi.', 'photo' => 'lab-farmasi'],
             ['name' => 'Perpustakaan', 'description' => 'Koleksi buku teks, jurnal kesehatan, dan ruang belajar mahasiswa.', 'photo' => 'perpustakaan'],
             ['name' => 'Ruang Diskusi', 'description' => 'Ruang untuk diskusi kasus, bimbingan dosen, dan presentasi kelompok.', 'photo' => 'diskusi'],
-            ['name' => 'Aula Serbaguna', 'description' => 'Aula untuk kuliah umum, sosialisasi praktik, dan kegiatan kampus.', 'photo' => 'hero'],
+            ['name' => 'Ruang Keterampilan Klinik', 'description' => 'Ruang latihan pemeriksaan pasien dengan manekin sebelum mahasiswa ke lahan praktik.', 'photo' => 'hero'],
             ['name' => 'Ruang Praktik Kebidanan', 'description' => 'Ruang simulasi pemeriksaan ibu dan anak serta penatalaksanaan persalinan.', 'photo' => 'rawat-inap'],
         ];
 

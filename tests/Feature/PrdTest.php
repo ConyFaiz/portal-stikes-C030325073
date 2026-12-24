@@ -97,15 +97,16 @@ class PrdTest extends TestCase
         $this->createSite('Contoh Puskesmas B', [$nursing->id => 4]);
         $onlyPharmacy = $this->createSite('Contoh Apotek C', [$pharmacy->id => 6]);
 
-        $filtered = PracticeSite::active()
-            ->whereHas('studyPrograms', fn ($query) => $query->where('study_programs.id', $nursing->id))
-            ->orderBy('name')
-            ->get();
+        // Dibuka lewat halaman publik supaya route, controller, dan tampilannya ikut teruji.
+        $this->get('/lahan-praktik?prodi='.$nursing->slug)
+            ->assertOk()
+            ->assertSee('Contoh RS A')
+            ->assertSee('Contoh Puskesmas B')
+            ->assertDontSee($onlyPharmacy->name);
 
-        $this->assertCount(2, $filtered);
-        $this->assertSame(['Contoh Puskesmas B', 'Contoh RS A'], $filtered->pluck('name')->all());
-        $this->assertTrue($filtered->every(fn ($site) => $site->studyPrograms->contains('id', $nursing->id)));
-        $this->assertFalse($filtered->contains('id', $onlyPharmacy->id));
+        $this->get('/lahan-praktik?prodi='.$nursing->slug.'&q=puskesmas')
+            ->assertSee('Contoh Puskesmas B')
+            ->assertDontSee('Contoh RS A');
     }
 
     public function test_t6_lahan_nonaktif_dan_berita_yang_belum_terbit_menghasilkan_404(): void
@@ -129,10 +130,9 @@ class PrdTest extends TestCase
             'published_at' => now()->subDay(),
         ]);
 
-        $this->assertFalse(PracticeSite::active()->whereKey($inactive->id)->exists());
-        $this->assertTrue(PracticeSite::active()->whereKey($active->id)->exists());
-        $this->assertFalse(Post::published()->whereKey($draft->id)->exists());
-        $this->assertTrue(Post::published()->whereKey($published->id)->exists());
+        // Data yang aktif harus terbuka. Tanpa ini, test tetap lulus walau halamannya belum dibuat.
+        $this->get('/lahan-praktik/'.$active->slug)->assertOk();
+        $this->get('/berita/'.$published->slug)->assertOk();
 
         $this->get('/lahan-praktik/'.$inactive->slug)->assertNotFound();
         $this->get('/berita/'.$draft->slug)->assertNotFound();

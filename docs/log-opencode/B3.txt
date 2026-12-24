@@ -226,7 +226,7 @@ INFO Seeding database.
     274▕             foreach ($programQuotas as $slug => $quota) {
 
   1   database\seeders\DatabaseSeeder.php:270
-      Illuminate\Foundation\Bootstrap\HandleExceptions::Illuminate\Foundation\Bootstrap\{closure}("Undefined array key "photo"", "C:\Users\muham\Drive Saya\Semester 3\Desain Web\p16\portal-stikes-C030325073\database\seeders\DatabaseSeeder.php")
+      Illuminate\Foundation\Bootstrap\HandleExceptions::Illuminate\Foundation\Bootstrap\{closure}("Undefined array key "photo"", "C:\Users\<pengguna>\Drive Saya\Semester 3\Desain Web\p16\portal-stikes-C030325073\database\seeders\DatabaseSeeder.php")
 
   2   database\seeders\DatabaseSeeder.php:35
       Database\Seeders\DatabaseSeeder::seedPracticeSites([Object(App\Models\StudyProgram), Object(App\Models\StudyProgram), Object(App\Models\StudyProgram), Object(App\Models\StudyProgram)])
