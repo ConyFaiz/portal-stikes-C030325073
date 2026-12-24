@@ -1,0 +1,475 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Lahan Praktik — STIKES Bina Meratus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b62e726d3cd7a10f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12504A',
+        'on-primary': '#FFFFFF',
+        'on-primary-muted': '#D5E6E3',
+        'primary-hover': '#003732',
+        'primary-tint': '#E3F4F1',
+        'on-primary-tint': '#00201D',
+        'secondary': '#B8431F',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#862200',
+        'quota': '#F2B84B',
+        'on-quota': '#1B2A28',
+        'surface': '#F5F8F7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#E9F3F0',
+        'on-surface': '#1B2A28',
+        'on-surface-muted': '#404947',
+        'outline': '#899390',
+        'outline-variant': '#DBE4E2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex">
+
+  <!-- 1. Menu Samping (Sidebar) -->
+  <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-hover flex flex-col justify-between p-gutter-md">
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Identitas Panel -->
+      <div class="px-gutter-sm pt-gutter-xs pb-gutter-md border-b border-primary-hover flex flex-col">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">STIKES Bina Meratus</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-muted">Panel Staf Akademik</span>
+      </div>
+
+      <!-- Daftar Menu -->
+      <nav aria-label="Menu admin" class="flex flex-col gap-gutter-xs">
+        <a href="#dasbor" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md">Dasbor</span>
+        </a>
+        <a href="#berita" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+          <span data-design-text-token="label-md">Berita</span>
+        </a>
+        <a href="#pengumuman" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-md">Pengumuman</span>
+        </a>
+        <a href="#lahan-praktik" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-card text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_hospital</span>
+          <span data-design-text-token="label-md">Lahan Praktik</span>
+        </a>
+        <a href="#program-studi" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span data-design-text-token="label-md">Program Studi</span>
+        </a>
+        <a href="#fasilitas" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-md">Fasilitas</span>
+        </a>
+        <a href="#profil-kampus" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+          <span data-design-text-token="label-md">Profil Kampus</span>
+        </a>
+        <a href="#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md">Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Pengguna, Role, dan Tombol Keluar di Bawah -->
+    <div class="pt-gutter-md border-t border-primary-hover flex flex-col gap-gutter-sm px-gutter-sm">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Nadia Kusuma</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted">Staf Akademik</span>
+      </div>
+      <a href="../beranda/Beranda.html" class="inline-flex items-center justify-center gap-gutter-xs border border-primary-hover bg-primary-hover text-on-primary hover:bg-surface-card hover:text-primary px-gutter-md py-2 rounded font-label text-label-md transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-md">Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Konten Utama Admin (Lebih Padat) -->
+  <main id="lahan-praktik" class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-md">
+
+    <!-- 2. Judul Halaman, Kolom Pencarian, dan Tombol "Tambah lahan" -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+      <div class="flex flex-col">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Lahan Praktik</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kelola daftar mitra lahan praktik klinik, kuota program studi, dan status keaktifan.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <label class="relative flex items-center">
+          <span class="sr-only">Cari lahan praktik</span>
+          <span class="material-symbols-outlined text-title-sm text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="admin-search" type="text" placeholder="Cari nama lahan atau kota..." class="w-64 bg-surface-card text-on-surface border border-outline-variant rounded pl-9 pr-gutter-md py-2 font-body text-body-sm placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-md py-2 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Tambah lahan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. Tabel 10 Baris -->
+    <div class="bg-surface-card border border-outline-variant rounded overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-subtle border-b border-outline-variant">
+              <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface">Nama lahan</th>
+              <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface">Jenis</th>
+              <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface">Kota/kabupaten</th>
+              <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface">Prodi dan kuota</th>
+              <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface">Status</th>
+              <th scope="col" class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body" class="divide-y divide-outline-variant">
+
+            <!-- Baris 1 -->
+            <tr data-row data-nama="RS Contoh Meratus" data-kota="Banjarbaru" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">RS Contoh Meratus</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Rumah Sakit</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Banjarbaru</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">S1 Keperawatan · 24</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="RS Contoh Meratus" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 2 -->
+            <tr data-row data-nama="Puskesmas Contoh Sungai Hijau" data-kota="Kabupaten Banjar" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Puskesmas Contoh Sungai Hijau</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Puskesmas</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Kabupaten Banjar</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">D3 Kebidanan · 12</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Puskesmas Contoh Sungai Hijau" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 3 -->
+            <tr data-row data-nama="Klinik Bersalin Contoh Cempaka" data-kota="Banjarbaru" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Klinik Bersalin Contoh Cempaka</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Klinik</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Banjarbaru</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">D3 Kebidanan · 8</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Klinik Bersalin Contoh Cempaka" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 4 -->
+            <tr data-row data-nama="Apotek Contoh Intan Banua" data-kota="Banjarmasin" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Apotek Contoh Intan Banua</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Apotek</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Banjarmasin</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">S1 Farmasi · 10</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Apotek Contoh Intan Banua" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 5 -->
+            <tr data-row data-nama="Laboratorium Contoh Bina Sehat" data-kota="Banjarmasin" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Laboratorium Contoh Bina Sehat</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Laboratorium</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Banjarmasin</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">D4 TLM · 14</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Laboratorium Contoh Bina Sehat" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 6 -->
+            <tr data-row data-nama="RS Pratama Contoh Pelaihari" data-kota="Tanah Laut" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">RS Pratama Contoh Pelaihari</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Rumah Sakit</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Tanah Laut</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">S1 Keperawatan · 18</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="RS Pratama Contoh Pelaihari" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 7 -->
+            <tr data-row data-nama="Puskesmas Contoh Landasan Ulin" data-kota="Banjarbaru" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Puskesmas Contoh Landasan Ulin</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Puskesmas</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Banjarbaru</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">S1 Keperawatan · 10</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Puskesmas Contoh Landasan Ulin" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 8 -->
+            <tr data-row data-nama="RS Contoh Martapura Selatan" data-kota="Kabupaten Banjar" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">RS Contoh Martapura Selatan</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Rumah Sakit</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Kabupaten Banjar</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">S1 Farmasi · 16</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-primary-tint text-on-primary-tint px-2 py-0.5 rounded font-label text-label-sm">Aktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="RS Contoh Martapura Selatan" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 9 -->
+            <tr data-row data-nama="Klinik Utama Contoh Kandangan" data-kota="Hulu Sungai Selatan" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Klinik Utama Contoh Kandangan</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Klinik</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Hulu Sungai Selatan</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">D4 TLM · 8</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-surface-subtle text-on-surface-muted border border-outline-variant px-2 py-0.5 rounded font-label text-label-sm">Nonaktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Klinik Utama Contoh Kandangan" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+            <!-- Baris 10 -->
+            <tr data-row data-nama="Apotek Contoh Loktabat" data-kota="Banjarbaru" class="hover:bg-surface">
+              <td class="px-gutter-md py-2.5 font-title text-title-sm text-on-surface">Apotek Contoh Loktabat</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Apotek</td>
+              <td class="px-gutter-md py-2.5 font-body text-body-sm text-on-surface-muted">Banjarbaru</td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-quota text-on-quota px-2 py-0.5 rounded font-label text-label-sm tabular-nums">S1 Farmasi · 6</span>
+              </td>
+              <td class="px-gutter-md py-2.5">
+                <span class="inline-flex items-center bg-surface-subtle text-on-surface-muted border border-outline-variant px-2 py-0.5 rounded font-label text-label-sm">Nonaktif</span>
+              </td>
+              <td class="px-gutter-md py-2.5 text-right whitespace-nowrap">
+                <button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline mr-gutter-sm cursor-pointer">Ubah</button>
+                <button type="button" data-delete-name="Apotek Contoh Loktabat" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Paginasi -->
+    <nav aria-label="Paginasi tabel lahan praktik" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Menampilkan 1–10 dari 12 lahan praktik</span>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" disabled class="inline-flex items-center gap-gutter-xs bg-surface-card text-on-surface-muted border border-outline-variant px-gutter-md py-1.5 rounded font-label text-label-sm opacity-60 cursor-not-allowed">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_left</span>
+          <span>Sebelumnya</span>
+        </button>
+        <button type="button" aria-current="page" class="w-8 h-8 inline-flex items-center justify-center bg-primary text-on-primary rounded font-label text-label-sm tabular-nums cursor-pointer">1</button>
+        <button type="button" class="w-8 h-8 inline-flex items-center justify-center bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle rounded font-label text-label-sm tabular-nums cursor-pointer">2</button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle px-gutter-md py-1.5 rounded font-label text-label-sm cursor-pointer">
+          <span>Berikutnya</span>
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </nav>
+
+  </main>
+
+  <!-- Jendela Konfirmasi Hapus -->
+  <div id="modal-hapus" role="dialog" aria-modal="true" aria-labelledby="modal-hapus-judul" class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface-card border border-outline-variant rounded max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <h2 id="modal-hapus-judul" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Hapus Lahan Praktik?</h2>
+        <button id="modal-tutup" type="button" aria-label="Tutup dialog" class="text-on-surface-muted hover:text-on-surface rounded p-1 cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+        Apakah Anda yakin ingin menghapus <strong id="modal-nama-lahan" class="font-semibold">RS Contoh Meratus</strong> dari daftar lahan praktik? Data kuota yang terhubung akan ikut terhapus.
+      </p>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button id="modal-batal" type="button" class="bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle px-gutter-md py-2 rounded font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Batal</span>
+        </button>
+        <button id="modal-konfirmasi" type="button" class="bg-error text-on-error hover:opacity-90 px-gutter-md py-2 rounded font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Hapus lahan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("admin-search");
+      const rows = Array.from(document.querySelectorAll("[data-row]"));
+      const modal = document.getElementById("modal-hapus");
+      const modalNama = document.getElementById("modal-nama-lahan");
+      const btnTutup = document.getElementById("modal-tutup");
+      const btnBatal = document.getElementById("modal-batal");
+      const btnKonfirmasi = document.getElementById("modal-konfirmasi");
+
+      let targetRow = null;
+
+      searchInput.addEventListener("input", function () {
+        const q = searchInput.value.trim().toLowerCase();
+        rows.forEach(function (row) {
+          const nama = (row.getAttribute("data-nama") || "").toLowerCase();
+          const kota = (row.getAttribute("data-kota") || "").toLowerCase();
+          row.hidden = q !== "" && !nama.includes(q) && !kota.includes(q);
+        });
+      });
+
+      document.querySelectorAll("[data-delete-name]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          targetRow = btn.closest("tr");
+          modalNama.textContent = btn.getAttribute("data-delete-name");
+          modal.hidden = false;
+        });
+      });
+
+      function closeModal() {
+        modal.hidden = true;
+        targetRow = null;
+      }
+
+      btnTutup.addEventListener("click", closeModal);
+      btnBatal.addEventListener("click", closeModal);
+      btnKonfirmasi.addEventListener("click", function () {
+        if (targetRow) {
+          targetRow.hidden = true;
+        }
+        closeModal();
+      });
+    })();
+  </script>
+
+
+
+</body></html>

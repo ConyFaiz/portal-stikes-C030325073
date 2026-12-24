@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Lahan Praktik — Admin — STIKES Bina Meratus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b62e726d3cd7a10f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12504A',
+        'on-primary': '#FFFFFF',
+        'on-primary-muted': '#D5E6E3',
+        'primary-hover': '#003732',
+        'primary-tint': '#E3F4F1',
+        'on-primary-tint': '#00201D',
+        'secondary': '#B8431F',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#862200',
+        'quota': '#F2B84B',
+        'on-quota': '#1B2A28',
+        'surface': '#F5F8F7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#E9F3F0',
+        'on-surface': '#1B2A28',
+        'on-surface-muted': '#404947',
+        'outline': '#899390',
+        'outline-variant': '#DBE4E2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex">
+
+  <!-- Menu Samping (identik dengan Admin Lahan Praktik) -->
+  <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-hover flex flex-col justify-between p-gutter-md">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="px-gutter-sm pt-gutter-xs pb-gutter-md border-b border-primary-hover flex flex-col">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">STIKES Bina Meratus</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-muted">Panel Staf Akademik</span>
+      </div>
+
+      <nav aria-label="Menu admin" class="flex flex-col gap-gutter-xs">
+        <a href="AdminLahanPraktik.html#dasbor" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md">Dasbor</span>
+        </a>
+        <a href="AdminLahanPraktik.html#berita" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+          <span data-design-text-token="label-md">Berita</span>
+        </a>
+        <a href="AdminLahanPraktik.html#pengumuman" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-md">Pengumuman</span>
+        </a>
+        <a href="AdminLahanPraktik.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-card text-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_hospital</span>
+          <span data-design-text-token="label-md">Lahan Praktik</span>
+        </a>
+        <a href="AdminLahanPraktik.html#program-studi" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span data-design-text-token="label-md">Program Studi</span>
+        </a>
+        <a href="AdminLahanPraktik.html#fasilitas" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-md">Fasilitas</span>
+        </a>
+        <a href="AdminLahanPraktik.html#profil-kampus" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+          <span data-design-text-token="label-md">Profil Kampus</span>
+        </a>
+        <a href="AdminLahanPraktik.html#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md">Pengguna</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t border-primary-hover flex flex-col gap-gutter-sm px-gutter-sm">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Nadia Kusuma</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted">Staf Akademik</span>
+      </div>
+      <a href="../beranda/Beranda.html" class="inline-flex items-center justify-center gap-gutter-xs border border-primary-hover bg-primary-hover text-on-primary hover:bg-surface-card hover:text-primary px-gutter-md py-2 rounded font-label text-label-md transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-md">Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+
+    <!-- Header Halaman -->
+    <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
+      <a href="AdminLahanPraktik.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:text-primary-hover underline self-start">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-sm">Kembali ke daftar lahan praktik</span>
+      </a>
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tambah lahan praktik</h1>
+    </header>
+
+    <!-- Formulir Satu Kolom -->
+    <form id="form-tambah-lahan" class="max-w-2xl bg-surface-card border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md" novalidate>
+
+      <!-- Nama lahan -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-nama" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Nama lahan</span>
+        </label>
+        <input id="field-nama" type="text" value="RS Contoh Harapan Banua" placeholder="Contoh: RS Contoh Meratus" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <!-- Jenis lahan -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-jenis" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Jenis lahan</span>
+        </label>
+        <select id="field-jenis" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="Rumah Sakit" selected>Rumah Sakit</option>
+          <option value="Puskesmas">Puskesmas</option>
+          <option value="Klinik">Klinik</option>
+          <option value="Apotek">Apotek</option>
+          <option value="Laboratorium">Laboratorium</option>
+        </select>
+      </div>
+
+      <!-- Kota/kabupaten -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-kota" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Kota/kabupaten</span>
+        </label>
+        <select id="field-kota" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="Banjarbaru" selected>Banjarbaru</option>
+          <option value="Kabupaten Banjar">Kabupaten Banjar</option>
+          <option value="Banjarmasin">Banjarmasin</option>
+          <option value="Tanah Laut">Tanah Laut</option>
+          <option value="Hulu Sungai Selatan">Hulu Sungai Selatan</option>
+          <option value="Kotabaru">Kotabaru</option>
+        </select>
+      </div>
+
+      <!-- Alamat -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-alamat" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Alamat</span>
+        </label>
+        <textarea id="field-alamat" rows="2" placeholder="Masukkan alamat lengkap fasilitas..." class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">Jl. Karang Anyar I No. 25, Loktabat Utara, Banjarbaru, Kalimantan Selatan 70714</textarea>
+      </div>
+
+      <!-- Telepon -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-telepon" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Telepon</span>
+        </label>
+        <input id="field-telepon" type="tel" value="(0511) 478-3310" placeholder="Contoh: (0511) 478-9021" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+      </div>
+
+      <!-- Layanan -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-layanan" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Layanan</span>
+        </label>
+        <textarea id="field-layanan" rows="3" placeholder="Jelaskan unit pelayanan yang tersedia untuk praktik mahasiswa..." class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">Rawat inap penyakit dalam, instalasi gawat darurat, kebidanan, serta instalasi farmasi dan laboratorium klinik.</textarea>
+      </div>
+
+      <!-- Foto -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-foto" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Foto</span>
+        </label>
+        <input id="field-foto" type="file" accept="image/jpeg,image/png" class="w-full bg-surface text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-sm file:mr-gutter-md file:py-1 file:px-gutter-sm file:rounded file:border file:border-outline-variant file:bg-surface-card file:font-label file:text-label-sm file:text-on-surface cursor-pointer">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Format JPG atau PNG, rasio 16:9 disarankan.</span>
+      </div>
+
+      <!-- Status aktif -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="field-status" class="font-label text-label-md text-on-surface">
+          <span data-design-text-token="label-md">Status aktif</span>
+        </label>
+        <select id="field-status" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="aktif" selected>Aktif — tampil di daftar publik</option>
+          <option value="nonaktif">Nonaktif — arsip internal</option>
+        </select>
+      </div>
+
+      <!-- Bagian Program Studi dan Kuota -->
+      <fieldset class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+        <legend class="font-headline text-title-lg text-on-surface">Program studi dan kuota</legend>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Centang program studi yang diterima, lalu isi jumlah kuota mahasiswa (1–200).</p>
+
+        <div class="flex flex-col divide-y divide-outline-variant border border-outline-variant rounded bg-surface">
+
+          <!-- Baris 1: S1 Keperawatan (contoh pesan kesalahan di bawah kolom kuota) -->
+          <div class="p-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+            <div class="sm:col-span-6 pt-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" data-prodi-check="keperawatan" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">S1 Keperawatan</span>
+              </label>
+            </div>
+            <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+              <label for="kuota-keperawatan" class="font-label text-label-sm text-on-surface">
+                <span data-design-text-token="label-sm">Kuota mahasiswa</span>
+              </label>
+              <input id="kuota-keperawatan" data-prodi-input="keperawatan" type="number" min="1" max="200" value="250" aria-invalid="true" aria-describedby="err-keperawatan" class="w-full bg-surface-card text-on-surface border border-error rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums focus:border-error focus:ring-1 focus:ring-error">
+              <span id="err-keperawatan" data-prodi-error="keperawatan" data-design-text-token="body-sm" class="font-body text-body-sm text-error">Kuota harus antara 1 dan 200.</span>
+            </div>
+          </div>
+
+          <!-- Baris 2: D3 Kebidanan (aktif & valid) -->
+          <div class="p-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+            <div class="sm:col-span-6 pt-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" data-prodi-check="kebidanan" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">D3 Kebidanan</span>
+              </label>
+            </div>
+            <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+              <label for="kuota-kebidanan" class="font-label text-label-sm text-on-surface">
+                <span data-design-text-token="label-sm">Kuota mahasiswa</span>
+              </label>
+              <input id="kuota-kebidanan" data-prodi-input="kebidanan" type="number" min="1" max="200" value="12" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              <span data-prodi-error="kebidanan" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error">Kuota harus antara 1 dan 200.</span>
+            </div>
+          </div>
+
+          <!-- Baris 3: S1 Farmasi (tidak dicentang -> kolom kuota nonaktif) -->
+          <div class="p-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+            <div class="sm:col-span-6 pt-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" data-prodi-check="farmasi" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">S1 Farmasi</span>
+              </label>
+            </div>
+            <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+              <label for="kuota-farmasi" class="font-label text-label-sm text-on-surface-muted">
+                <span data-design-text-token="label-sm">Kuota mahasiswa</span>
+              </label>
+              <input id="kuota-farmasi" data-prodi-input="farmasi" type="number" min="1" max="200" disabled placeholder="—" class="w-full bg-surface-subtle text-on-surface-muted border border-outline-variant rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums cursor-not-allowed opacity-70">
+              <span data-prodi-error="farmasi" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error">Kuota harus antara 1 dan 200.</span>
+            </div>
+          </div>
+
+          <!-- Baris 4: D4 Teknologi Laboratorium Medis (tidak dicentang -> kolom kuota nonaktif) -->
+          <div class="p-gutter-md grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+            <div class="sm:col-span-6 pt-gutter-xs">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" data-prodi-check="tlm" class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">D4 Teknologi Laboratorium Medis</span>
+              </label>
+            </div>
+            <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+              <label for="kuota-tlm" class="font-label text-label-sm text-on-surface-muted">
+                <span data-design-text-token="label-sm">Kuota mahasiswa</span>
+              </label>
+              <input id="kuota-tlm" data-prodi-input="tlm" type="number" min="1" max="200" disabled placeholder="—" class="w-full bg-surface-subtle text-on-surface-muted border border-outline-variant rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums cursor-not-allowed opacity-70">
+              <span data-prodi-error="tlm" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-error">Kuota harus antara 1 dan 200.</span>
+            </div>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <!-- Tombol Simpan dan Batal di Bawah -->
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center bg-secondary text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-2.5 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Simpan</span>
+        </button>
+
+        <a href="AdminLahanPraktik.html" class="inline-flex items-center justify-center bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle px-gutter-lg py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Batal</span>
+        </a>
+      </div>
+
+    </form>
+
+  </main>
+
+  <script>
+    (function () {
+      const checks = Array.from(document.querySelectorAll("[data-prodi-check]"));
+
+      function validateQuota(key) {
+        const input = document.querySelector('[data-prodi-input="' + key + '"]');
+        const err = document.querySelector('[data-prodi-error="' + key + '"]');
+        const check = document.querySelector('[data-prodi-check="' + key + '"]');
+
+        if (!check.checked) {
+          input.disabled = true;
+          input.value = "";
+          input.placeholder = "—";
+          input.removeAttribute("aria-invalid");
+          input.className = "w-full bg-surface-subtle text-on-surface-muted border border-outline-variant rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums cursor-not-allowed opacity-70";
+          err.hidden = true;
+          return true;
+        }
+
+        input.disabled = false;
+        input.placeholder = "1–200";
+        const val = Number(input.value);
+        const isValid = input.value !== "" && Number.isInteger(val) && val >= 1 && val <= 200;
+
+        if (!isValid) {
+          input.setAttribute("aria-invalid", "true");
+          input.className = "w-full bg-surface-card text-on-surface border border-error rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums focus:border-error focus:ring-1 focus:ring-error";
+          err.hidden = false;
+          return false;
+        }
+
+        input.removeAttribute("aria-invalid");
+        input.className = "w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-1.5 font-body text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary";
+        err.hidden = true;
+        return true;
+      }
+
+      checks.forEach(function (chk) {
+        const key = chk.getAttribute("data-prodi-check");
+        const input = document.querySelector('[data-prodi-input="' + key + '"]');
+        chk.addEventListener("change", function () {
+          validateQuota(key);
+        });
+        input.addEventListener("input", function () {
+          validateQuota(key);
+        });
+      });
+
+      document.getElementById("form-tambah-lahan").addEventListener("submit", function (e) {
+        e.preventDefault();
+        checks.forEach(function (chk) {
+          validateQuota(chk.getAttribute("data-prodi-check"));
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

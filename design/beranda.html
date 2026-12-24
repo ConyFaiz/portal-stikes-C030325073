@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — STIKES Bina Meratus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b62e726d3cd7a10f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#12504A',
+        'on-primary': '#FFFFFF',
+        'on-primary-muted': '#D5E6E3',
+        'primary-hover': '#003732',
+        'primary-tint': '#E3F4F1',
+        'on-primary-tint': '#00201D',
+        'secondary': '#B8431F',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#862200',
+        'quota': '#F2B84B',
+        'on-quota': '#1B2A28',
+        'surface': '#F5F8F7',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#E9F3F0',
+        'on-surface': '#1B2A28',
+        'on-surface-muted': '#404947',
+        'outline': '#899390',
+        'outline-variant': '#DBE4E2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased">
+
+  <!-- 1. Header Putih -->
+  <header class="bg-surface-card border-b border-outline-variant sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
+      <a href="#beranda" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">STIKES Bina Meratus</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#beranda" aria-current="page" class="font-label text-label-md text-primary border-b-2 border-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Beranda</span>
+        </a>
+        <a href="#sambutan" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Profil</span>
+        </a>
+        <a href="#program-studi" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Program Studi</span>
+        </a>
+        <a href="#pencarian-lahan" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Lahan Praktik</span>
+        </a>
+        <a href="#berita-pengumuman" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Berita</span>
+        </a>
+        <a href="#pengumuman" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Pengumuman</span>
+        </a>
+        <a href="#fasilitas" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Fasilitas</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+
+    <!-- 2. Hero Dua Kolom Berlatar Hijau Tua -->
+    <section id="pencarian-lahan" class="bg-primary text-on-primary border-b border-primary-hover">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Kolom Kiri: Judul, Penjelas, Kotak Pencari Putih -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">Belajar di kampus, terampil di lahan praktik</h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary-muted max-w-prose text-pretty">Telusuri ketersediaan rumah sakit, puskesmas, klinik, dan laboratorium mitra di Kalimantan Selatan untuk penempatan praktik klinik sesuai program studi Anda.</p>
+            </div>
+
+            <!-- Kotak Pencari Putih -->
+            <form id="form-cari-lahan" class="bg-surface-card text-on-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+                <div class="md:col-span-4">
+                  <!-- COMPONENT: select-native -->
+                  <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Program studi</span>
+                    <select id="filter-prodi" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="semua" data-design-text-token="body-md">Semua program studi</option>
+                      <option value="S1 Keperawatan" data-design-text-token="body-md">S1 Keperawatan</option>
+                      <option value="D3 Kebidanan" data-design-text-token="body-md">D3 Kebidanan</option>
+                      <option value="S1 Farmasi" data-design-text-token="body-md">S1 Farmasi</option>
+                      <option value="D4 Teknologi Laboratorium Medis" data-design-text-token="body-md">D4 Teknologi Laboratorium Medis</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="md:col-span-4">
+                  <!-- COMPONENT: select-native -->
+                  <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jenis lahan</span>
+                    <select id="filter-jenis" class="w-full bg-surface-card text-on-surface border border-outline-variant rounded px-gutter-md py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                      <option value="semua" data-design-text-token="body-md">Semua jenis lahan</option>
+                      <option value="Rumah Sakit" data-design-text-token="body-md">Rumah Sakit</option>
+                      <option value="Puskesmas" data-design-text-token="body-md">Puskesmas</option>
+                      <option value="Klinik &amp; Apotek" data-design-text-token="body-md">Klinik &amp; Apotek</option>
+                      <option value="Laboratorium Kesehatan" data-design-text-token="body-md">Laboratorium Kesehatan</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="md:col-span-4">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center bg-secondary text-on-secondary hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary px-gutter-lg py-2.5 rounded transition-colors duration-state-change ease-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Cari lahan praktik</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Hasil Pencarian Lahan Praktik (muncul saat dicari) -->
+              <div id="hasil-pencarian" hidden class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span id="hasil-ringkasan" data-design-text-token="label-md" class="font-label text-label-md text-primary">Menampilkan lahan praktik tersedia</span>
+                  <button id="tutup-hasil" type="button" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface underline cursor-pointer">Tutup</button>
+                </div>
+                <div id="daftar-hasil" class="divide-y divide-outline-variant border border-outline-variant rounded bg-surface"></div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Kolom Kanan: Foto Mahasiswa Keperawatan -->
+          <div class="lg:col-span-5">
+            <div class="rounded overflow-hidden border border-primary-hover bg-primary-hover">
+              <img src="assets/beranda-1.jpg" alt="Mahasiswa keperawatan STIKES Bina Meratus berlatih pemeriksaan pasien di laboratorium keterampilan klinik" class="w-full h-96 object-cover" data-stitch-original-src="022aa1a81f323f9d===../../images/hero_nursing_lab.jpg">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sambutan Ketua -->
+    <section id="sambutan" class="bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Foto di Kiri -->
+          <div class="lg:col-span-4">
+            <div class="rounded overflow-hidden border border-outline-variant bg-surface">
+              <img src="assets/beranda-2.jpg" alt="Potret Ketua STIKES Bina Meratus, dr. H. Rahmad Hidayat, M.Kes." class="w-full h-80 object-cover object-top" data-stitch-original-src="8140459d07d118fd===../../images/ketua_portrait.jpg">
+            </div>
+          </div>
+
+          <!-- Tiga Kalimat Sambutan dan Nama di Kanan -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sambutan Ketua</h2>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface max-w-prose text-pretty">Pendidikan tenaga kesehatan menuntut keseimbangan antara penguasaan teori di ruang kuliah dan ketangguhan praktik langsung bersama pasien. Melalui jejaring lahan praktik di berbagai kabupaten di Kalimantan Selatan, kami memastikan setiap mahasiswa memperoleh bimbingan klinis yang terstruktur sebelum lulus. Kami menyambut hangat mahasiswa aktif, calon mahasiswa, serta orang tua untuk menelusuri informasi program studi dan kesiapan lahan praktik melalui laman ini.</p>
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">dr. H. Rahmad Hidayat, M.Kes.</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Ketua STIKES Bina Meratus</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Program Studi: Empat Baris Mendatar, Bukan Kartu -->
+    <section id="program-studi" class="bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Program Studi</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">Empat program studi kesehatan dengan daftar lahan praktik aktif di wilayah Kalimantan Selatan.</p>
+        </div>
+
+        <div class="bg-surface-card border-y border-outline-variant divide-y divide-outline-variant">
+
+          <!-- Baris 1: S1 Keperawatan -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center px-gutter-lg py-gutter-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div class="md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Sarjana (S1)</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">S1 Keperawatan</h3>
+            </div>
+            <div class="md:col-span-4 flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">14 lahan praktik</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center bg-quota text-on-quota px-2.5 py-0.5 rounded">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kuota dibuka</span>
+              </span>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#pencarian-lahan" data-prodi-link="S1 Keperawatan" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover underline">
+                <span data-design-text-token="label-md">Lihat lahan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Baris 2: D3 Kebidanan -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center px-gutter-lg py-gutter-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div class="md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Diploma Tiga (D3)</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">D3 Kebidanan</h3>
+            </div>
+            <div class="md:col-span-4 flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">9 lahan praktik</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center bg-quota text-on-quota px-2.5 py-0.5 rounded">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kuota terbatas</span>
+              </span>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#pencarian-lahan" data-prodi-link="D3 Kebidanan" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover underline">
+                <span data-design-text-token="label-md">Lihat lahan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Baris 3: S1 Farmasi -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center px-gutter-lg py-gutter-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div class="md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Sarjana (S1)</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">S1 Farmasi</h3>
+            </div>
+            <div class="md:col-span-4 flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">8 lahan praktik</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center bg-quota text-on-quota px-2.5 py-0.5 rounded">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kuota dibuka</span>
+              </span>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#pencarian-lahan" data-prodi-link="S1 Farmasi" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover underline">
+                <span data-design-text-token="label-md">Lihat lahan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Baris 4: D4 Teknologi Laboratorium Medis -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center px-gutter-lg py-gutter-lg hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div class="md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Sarjana Terapan (D4)</span>
+            </div>
+            <div class="md:col-span-4">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">D4 Teknologi Laboratorium Medis</h3>
+            </div>
+            <div class="md:col-span-4 flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">6 lahan praktik</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center bg-quota text-on-quota px-2.5 py-0.5 rounded">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kuota dibuka</span>
+              </span>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#pencarian-lahan" data-prodi-link="D4 Teknologi Laboratorium Medis" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-primary-hover underline">
+                <span data-design-text-token="label-md">Lihat lahan</span>
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Berita dan Pengumuman Berdampingan -->
+    <section id="berita-pengumuman" class="bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+
+          <!-- Kiri: 1 Berita Besar + 2 Berita Kecil -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex items-baseline justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Berita Kampus</h2>
+              <a href="#berita-pengumuman" class="font-label text-label-md text-primary hover:text-primary-hover underline">
+                <span data-design-text-token="label-md">Arsip berita</span>
+              </a>
+            </div>
+
+            <!-- Berita Besar -->
+            <article class="bg-surface border border-outline-variant rounded overflow-hidden flex flex-col">
+              <img src="assets/beranda-3.jpg" alt="Pembimbing klinik dan mahasiswa berdiskusi sebelum rotasi praktik di klinik mitra" class="w-full h-64 object-cover" data-stitch-original-src="9df171fb87a48cae===../../images/news_main.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">18 Desember 2026</span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface text-balance">Pelepasan Mahasiswa Praktik Klinik Gelombang Genap di Kabupaten Banjar dan Banjarbaru</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">Sebanyak empat rombongan belajar mulai menempati rumah sakit dan puskesmas mitra setelah menyelesaikan pembekalan keselamatan pasien dan etika profesi.</p>
+                <a href="#berita-pengumuman" class="font-label text-label-md text-primary hover:text-primary-hover underline self-start">
+                  <span data-design-text-token="label-md">Baca selengkapnya</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Dua Berita Kecil -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">11 Desember 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Penambahan Mitra Apotek dan Klinik Pratama untuk Mahasiswa S1 Farmasi</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Kerja sama baru di wilayah Martapura memperluas pilihan lokasi praktik pelayanan kefarmasian komunitas.</p>
+              </article>
+
+              <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">4 Desember 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Lokakarya Preseptor Klinik Bersama Pembimbing Lapangan</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Penyelarasan buku log kompetensi mahasiswa agar penilaian praktik di lapangan berjalan seragam.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Kanan: 3 Pengumuman dengan Tanggal -->
+          <div id="pengumuman" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex items-baseline justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pengumuman</h2>
+              <a href="#pengumuman" class="font-label text-label-md text-primary hover:text-primary-hover underline">
+                <span data-design-text-token="label-md">Semua pengumuman</span>
+              </a>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded divide-y divide-outline-variant">
+
+              <article class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">22 Desember 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Batas Pendaftaran Penempatan Lahan Praktik Semester Genap</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Mahasiswa tingkat akhir diharapkan mengunggah surat pengantar dan kartu kendali imunisasi paling lambat 10 Januari 2027.</p>
+              </article>
+
+              <article class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">15 Desember 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Jadwal Pembekalan Kesehatan dan Keselamatan Kerja (K3) Klinik</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Wajib diikuti seluruh peserta praktik D3 Kebidanan dan D4 Teknologi Laboratorium Medis di Aula Meratus.</p>
+              </article>
+
+              <article class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">6 Desember 2026</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Informasi Penerimaan Mahasiswa Baru Jalur Reguler</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Calon mahasiswa dan orang tua dapat berkonsultasi langsung di loket admisi kampus setiap hari kerja pukul 08.00–15.00 WITA.</p>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Fasilitas: Tiga Foto Berukuran Berbeda dengan Nama Fasilitas -->
+    <section id="fasilitas" class="bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Fasilitas Kampus</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">Sarana praktikum sebelum mahasiswa diterjunkan ke lahan praktik klinik.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Foto 1 (Besar): Laboratorium Keperawatan -->
+          <figure class="lg:col-span-7 bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col">
+            <img src="assets/beranda-4.jpg" alt="Ruang Laboratorium Keperawatan dan Simulasi Klinik STIKES Bina Meratus" class="w-full h-96 object-cover" data-stitch-original-src="03c61dbc7d89c804===../../images/facility_lab_keperawatan.jpg">
+            <figcaption class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Laboratorium Keperawatan &amp; Simulasi Klinik</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Gedung A, Lantai 2</span>
+            </figcaption>
+          </figure>
+
+          <!-- Kolom Kanan: 2 Foto Berukuran Berbeda -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Foto 2 (Sedang): Laboratorium Farmasi -->
+            <figure class="bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col">
+              <img src="assets/beranda-5.jpg" alt="Laboratorium Farmasi dan Peracikan Obat STIKES Bina Meratus" class="w-full h-48 object-cover" data-stitch-original-src="720219bd7098e9c7===../../images/facility_lab_farmasi.jpg">
+              <figcaption class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Laboratorium Farmasi &amp; Peracikan</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Gedung B, Lantai 1</span>
+              </figcaption>
+            </figure>
+
+            <!-- Foto 3 (Ringkas): Perpustakaan -->
+            <figure class="bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col">
+              <img src="assets/beranda-6.jpg" alt="Perpustakaan Ilmu Kesehatan STIKES Bina Meratus" class="w-full h-36 object-cover" data-stitch-original-src="691610c6f6c6a8e1===../../images/facility_perpustakaan.jpg">
+              <figcaption class="p-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Perpustakaan Ilmu Kesehatan</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Gedung Utama</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer Hijau Tua -->
+  <footer class="bg-primary text-on-primary">
+    <div class="max-w-7xl mx-auto px-page-margin py-section">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-primary-hover">
+
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">STIKES Bina Meratus</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-muted max-w-prose">
+            Jl. Panglima Batur Barat No. 42, Banjarbaru, Kalimantan Selatan 70711
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Kontak</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted tabular-nums">Telepon: (0511) 477-0192</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted">Email: info@stikesbinameratus.ac.id</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted">Senin–Jumat, 08.00–16.00 WITA</p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Menu</span>
+          <nav aria-label="Menu footer" class="grid grid-cols-2 gap-gutter-sm">
+            <a href="#beranda" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Beranda</a>
+            <a href="#sambutan" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Profil</a>
+            <a href="#program-studi" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Program Studi</a>
+            <a href="#pencarian-lahan" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Lahan Praktik</a>
+            <a href="#berita-pengumuman" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Berita</a>
+            <a href="#pengumuman" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Pengumuman</a>
+            <a href="#fasilitas" class="font-body text-body-sm text-on-primary-muted hover:text-on-primary underline">Fasilitas</a>
+          </nav>
+        </div>
+
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-muted">
+          Situs tugas kuliah. Kampus dan seluruh datanya fiktif.
+        </p>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-muted">© 2026 STIKES Bina Meratus</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const lahanData = [
+        { nama: "RS Pratama Meratus (Fiktif)", jenis: "Rumah Sakit", prodi: "S1 Keperawatan", kota: "Banjarbaru", kuota: "Kuota tersedia: 8 mahasiswa" },
+        { nama: "RS Daerah Banua Sehat (Fiktif)", jenis: "Rumah Sakit", prodi: "D3 Kebidanan", kota: "Martapura", kuota: "Kuota tersedia: 5 mahasiswa" },
+        { nama: "Puskesmas Cempaka Raya (Fiktif)", jenis: "Puskesmas", prodi: "S1 Keperawatan", kota: "Banjarbaru", kuota: "Kuota tersedia: 6 mahasiswa" },
+        { nama: "Puskesmas Gambut Selatan (Fiktif)", jenis: "Puskesmas", prodi: "D3 Kebidanan", kota: "Kab. Banjar", kuota: "Kuota terbatas: 3 mahasiswa" },
+        { nama: "Apotek & Klinik Intan (Fiktif)", jenis: "Klinik & Apotek", prodi: "S1 Farmasi", kota: "Banjarbaru", kuota: "Kuota tersedia: 4 mahasiswa" },
+        { nama: "Labkesda Bina Banua (Fiktif)", jenis: "Laboratorium Kesehatan", prodi: "D4 Teknologi Laboratorium Medis", kota: "Banjarmasin", kuota: "Kuota tersedia: 6 mahasiswa" }
+      ];
+
+      const form = document.getElementById("form-cari-lahan");
+      const prodiSelect = document.getElementById("filter-prodi");
+      const jenisSelect = document.getElementById("filter-jenis");
+      const hasilBox = document.getElementById("hasil-pencarian");
+      const daftarHasil = document.getElementById("daftar-hasil");
+      const ringkasan = document.getElementById("hasil-ringkasan");
+      const tutupBtn = document.getElementById("tutup-hasil");
+
+      function renderHasil() {
+        const prodiVal = prodiSelect.value;
+        const jenisVal = jenisSelect.value;
+
+        const filtered = lahanData.filter(function (item) {
+          const matchProdi = prodiVal === "semua" || item.prodi === prodiVal;
+          const matchJenis = jenisVal === "semua" || item.jenis === jenisVal;
+          return matchProdi && matchJenis;
+        });
+
+        daftarHasil.innerHTML = "";
+
+        if (filtered.length === 0) {
+          ringkasan.textContent = "Tidak ada lahan yang cocok dengan pilihan tersebut";
+          const empty = document.createElement("div");
+          empty.className = "p-gutter-md font-body text-body-sm text-on-surface-muted";
+          empty.textContent = "Coba ubah pilihan jenis lahan atau pilih semua program studi.";
+          daftarHasil.appendChild(empty);
+        } else {
+          ringkasan.textContent = "Ditemukan " + filtered.length + " lahan praktik";
+          filtered.forEach(function (item) {
+            const row = document.createElement("div");
+            row.className = "p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm";
+            row.innerHTML =
+              '<div class="flex flex-col">' +
+                '<span class="font-title text-title-sm text-on-surface">' + item.nama + '</span>' +
+                '<span class="font-body text-body-sm text-on-surface-muted">' + item.prodi + ' · ' + item.jenis + ' · ' + item.kota + '</span>' +
+              '</div>' +
+              '<span class="inline-flex items-center bg-quota text-on-quota px-2.5 py-0.5 rounded font-label text-label-sm">' + item.kuota + '</span>';
+            daftarHasil.appendChild(row);
+          });
+        }
+
+        hasilBox.hidden = false;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        renderHasil();
+      });
+
+      tutupBtn.addEventListener("click", function () {
+        hasilBox.hidden = true;
+      });
+
+      document.querySelectorAll("[data-prodi-link]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          const targetProdi = link.getAttribute("data-prodi-link");
+          prodiSelect.value = targetProdi;
+          jenisSelect.value = "semua";
+          renderHasil();
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

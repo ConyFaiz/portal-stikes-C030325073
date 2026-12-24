@@ -1,0 +1,516 @@
+Model: opencode/big-pickle
+Tanggal: 24-12-2026 16:18
+
+
+> build · big-pickle
+I'll start by reading the required docs and exploring the existing codebase structure.
+✗ find . -maxdepth 3 -not -path './node_modules/*' -not -path './vendor/*' -not -path './.git/*' | sort failed
+Error: Permission denied: shell
+→ Read AGENTS.md 
+→ Read docs/PRD.md 
+> build · big-pickle
+✱ Glob "**/*" 300 matches
+> build · big-pickle
+✗ php -v failed
+Error: Permission denied: shell
+> build · big-pickle
+→ Read opencode.json 
+→ Read bootstrap/app.php 
+→ Read config/filesystems.php 
+→ Read routes/web.php 
+> build · big-pickle
+$ ls
+AGENTS.md
+CLAUDE.md
+Caddyfile
+Dockerfile.vercel
+README.md
+app
+artisan
+bootstrap
+composer.json
+composer.lock
+config
+database
+docs
+node_modules
+opencode.json
+package-lock.json
+package.json
+phpunit.xml
+public
+resources
+routes
+storage
+tests
+vendor
+vercel.json
+vite.config.js
+$ php artisan route:list
+GET|HEAD / .. routes/web.php:5
+ GET|HEAD storage/{path} storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServiceProvid…
+ PUT storage/{path} storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemServic…
+ GET|HEAD up .. Illuminate\Foundation › HealthCheck
+
+ Showing [4] routes
+> build · big-pickle
+→ Read app/Models/StudyProgram.php 
+→ Read app/Models/Post.php 
+→ Read app/Models/User.php 
+→ Read app/Models/Facility.php 
+→ Read app/Models/PracticeSite.php 
+→ Read app/Models/Announcement.php 
+→ Read app/Models/CampusProfile.php 
+→ Read app/Models/Concerns/HasUniqueSlug.php 
+> build · big-pickle
+→ Read database/migrations/2026_12_24_000002_create_study_programs_table.php 
+→ Read database/migrations/2026_12_24_000001_add_role_to_users_table.php 
+→ Read database/migrations/2026_12_24_000007_create_facilities_table.php 
+→ Read database/migrations/2026_12_24_000005_create_posts_table.php 
+→ Read database/migrations/2026_12_24_000004_create_practice_site_study_program_table.php 
+→ Read database/migrations/2026_12_24_000006_create_announcements_table.php 
+→ Read database/migrations/2026_12_24_000008_create_campus_profiles_table.php 
+→ Read database/migrations/2026_12_24_000003_create_practice_sites_table.php 
+> build · big-pickle
+→ Read docs/prompt-backend.md 
+→ Read config/portal.php 
+→ Read package.json 
+→ Read resources/js/app.js 
+→ Read database/seeders/DatabaseSeeder.php 
+→ Read docs/prompt-desain.md 
+→ Read vite.config.js 
+→ Read resources/css/app.css 
+> build · big-pickle
+→ Read phpunit.xml 
+→ Read CLAUDE.md 
+→ Read config/app.php 
+→ Read docs/log-opencode/B1.txt 
+→ Read resources/views/welcome.blade.php 
+> build · big-pickle
+→ Read composer.json 
+→ Read tests/Feature/ExampleTest.php 
+→ Read .env.example 
+$ ls design
+ls: cannot access 'design': No such file or directory
+> build · big-pickle
+✱ Grep "'throttle'|alias\(" in vendor/laravel/framework/src/Illuminate/Foundation/Configuration/Middleware.php · 2 matches
+> build · big-pickle
+✱ Grep "'auth'|'guest'|'password.confirm'" in vendor/laravel/framework/src/Illuminate/Foundation/Configuration/Middleware.php · 3 matches
+> build · big-pickle
+✱ Grep "function whereLike" in vendor/laravel/framework/src/Illuminate/Database · 5 matches
+> build · big-pickle
+$ ls lang
+ls: cannot access 'lang': No such file or directory
+> build · big-pickle
+→ Read node_modules/@fontsource-variable/source-serif-4/index.css [limit=30]
+→ Read node_modules/@fontsource-variable/source-sans-3/index.css [limit=30]
+> build · big-pickle
+I've reviewed the docs and existing models/migrations. Now I'll build the middleware, auth, routes, controllers, form requests, and admin views.
+← Edit bootstrap/app.php
+Index: bootstrap/app.php
+===================================================================
+--- bootstrap/app.php
++++ bootstrap/app.php
+@@ -1,6 +1,7 @@
+ <?php
+ 
++use App\Http\Middleware\RoleMiddleware;
+ use Illuminate\Foundation\Application;
+ use Illuminate\Foundation\Configuration\Exceptions;
+ use Illuminate\Foundation\Configuration\Middleware;
+ use Illuminate\Http\Request;
+
+> build · big-pickle
+← Edit bootstrap/app.php
+Index: bootstrap/app.php
+===================================================================
+--- bootstrap/app.php
++++ bootstrap/app.php
+@@ -12,9 +12,9 @@
+         commands: __DIR__.'/../routes/console.php',
+         health: '/up',
+     )
+     ->withMiddleware(function (Middleware $middleware): void {
+-        //
++        $middleware->alias(['role' => RoleMiddleware::class]);
+     })
+     ->withExceptions(function (Exceptions $exceptions): void {
+         $exceptions->shouldRenderJsonWhen(
+             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+
+> build · big-pickle
+← Write app/Http/Middleware/RoleMiddleware.php
+Created file successfully: app/Http/Middleware/RoleMiddleware.php
+> build · big-pickle
+← Write app/Http/Controllers/AuthController.php
+Created file successfully: app/Http/Controllers/AuthController.php
+> build · big-pickle
+← Write routes/web.php
+Wrote file successfully: routes/web.php
+> build · big-pickle
+← Write app/Http/Requests/PostRequest.php
+Created file successfully: app/Http/Requests/PostRequest.php
+← Write app/Http/Requests/AnnouncementRequest.php
+Created file successfully: app/Http/Requests/AnnouncementRequest.php
+← Write app/Http/Requests/PracticeSiteRequest.php
+Created file successfully: app/Http/Requests/PracticeSiteRequest.php
+← Write app/Http/Requests/FacilityRequest.php
+Created file successfully: app/Http/Requests/FacilityRequest.php
+← Write app/Http/Requests/StudyProgramRequest.php
+Created file successfully: app/Http/Requests/StudyProgramRequest.php
+← Write app/Http/Requests/UserRequest.php
+Created file successfully: app/Http/Requests/UserRequest.php
+← Write app/Http/Requests/CampusProfileRequest.php
+Created file successfully: app/Http/Requests/CampusProfileRequest.php
+> build · big-pickle
+← Write app/Http/Controllers/Admin/Concerns/HandlesMedia.php
+Created file successfully: app/Http/Controllers/Admin/Concerns/HandlesMedia.php
+← Write app/Http/Controllers/Admin/DashboardController.php
+Created file successfully: app/Http/Controllers/Admin/DashboardController.php
+← Write app/Http/Controllers/Admin/AnnouncementController.php
+Created file successfully: app/Http/Controllers/Admin/AnnouncementController.php
+← Write app/Http/Controllers/Admin/PostController.php
+Created file successfully: app/Http/Controllers/Admin/PostController.php
+> build · big-pickle
+← Write app/Http/Controllers/Admin/StudyProgramController.php
+Created file successfully: app/Http/Controllers/Admin/StudyProgramController.php
+← Write app/Http/Controllers/Admin/PracticeSiteController.php
+Created file successfully: app/Http/Controllers/Admin/PracticeSiteController.php
+← Write app/Http/Controllers/Admin/FacilityController.php
+Created file successfully: app/Http/Controllers/Admin/FacilityController.php
+← Write app/Http/Controllers/Admin/UserController.php
+Created file successfully: app/Http/Controllers/Admin/UserController.php
+← Write app/Http/Controllers/Admin/CampusProfileController.php
+Created file successfully: app/Http/Controllers/Admin/CampusProfileController.php
+> build · big-pickle
+← Write resources/css/app.css
+Wrote file successfully: resources/css/app.css
+← Write resources/js/app.js
+Wrote file successfully: resources/js/app.js
+> build · big-pickle
+← Write resources/views/components/layouts/admin.blade.php
+Created file successfully: resources/views/components/layouts/admin.blade.php
+> build · big-pickle
+✱ Grep "@continue|\$this->compileContinue" in vendor/laravel/framework/src/Illuminate/View/Compilers/BladeCompiler.php · 0 matches
+> build · big-pickle
+✱ Grep "compileContinue|continueStatement|@break" in vendor/laravel/framework/src/Illuminate/View/Compilers · 1 match
+> build · big-pickle
+← Write resources/views/components/form/input.blade.php
+Created file successfully: resources/views/components/form/input.blade.php
+← Write resources/views/components/form/textarea.blade.php
+Created file successfully: resources/views/components/form/textarea.blade.php
+← Write resources/views/components/form/select.blade.php
+Created file successfully: resources/views/components/form/select.blade.php
+← Write resources/views/components/form/file.blade.php
+Created file successfully: resources/views/components/form/file.blade.php
+← Write resources/views/components/form/button.blade.php
+Created file successfully: resources/views/components/form/button.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/delete-form.blade.php
+Created file successfully: resources/views/components/admin/delete-form.blade.php
+← Write resources/views/components/admin/alert.blade.php
+Created file successfully: resources/views/components/admin/alert.blade.php
+← Write resources/views/components/admin/image.blade.php
+Created file successfully: resources/views/components/admin/image.blade.php
+← Write resources/views/components/admin/search-form.blade.php
+Created file successfully: resources/views/components/admin/search-form.blade.php
+> build · big-pickle
+← Edit resources/views/components/admin/delete-form.blade.php
+Index: resources/views/components/admin/delete-form.blade.php
+===================================================================
+--- resources/views/components/admin/delete-form.blade.php
++++ resources/views/components/admin/delete-form.blade.php
+@@ -14,9 +14,9 @@
+         x-cloak
+         x-on:keydown.escape.window="open = false"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
+     >
+-        <div class="w-full max-w-md rounded-lg border border-brand/20 bg-white p-6" role="dialog" aria-modal="true" aria-labelledby="confirm-hapus">
++        <div class="w-full max-w-md rounded-lg border border-brand/20 bg-white p-6" role="dialog" aria-modal="true" aria-label="Konfirmasi hapus">
+             <h2 id="confirm-hapus" class="font-serif text-xl font-semibold text-brand">Konfirmasi hapus</h2>
+             <p class="mt-2 text-sm text-muted">
+                 Yakin ingin menghapus <span class="font-semibold text-ink">{{ $name }}</span>? Tindakan ini tidak bisa dibatalkan.
+             </p>
+
+> build · big-pickle
+← Edit bootstrap/app.php
+Index: bootstrap/app.php
+===================================================================
+--- bootstrap/app.php
++++ bootstrap/app.php
+@@ -1,8 +1,9 @@
+ <?php
+ 
+ use App\Http\Middleware\RoleMiddleware;
+ use Illuminate\Foundation\Application;
++use Illuminate\Http\Exceptions\ThrottleRequestsException;
+ use Illuminate\Foundation\Configuration\Exceptions;
+ use Illuminate\Foundation\Configuration\Middleware;
+ use Illuminate\Http\Request;
+ 
+
+> build · big-pickle
+← Edit bootstrap/app.php
+Index: bootstrap/app.php
+===================================================================
+--- bootstrap/app.php
++++ bootstrap/app.php
+@@ -19,5 +19,11 @@
+     ->withExceptions(function (Exceptions $exceptions): void {
+         $exceptions->shouldRenderJsonWhen(
+             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+         );
++        // Pesan throttle ditampilkan di formulir login, bukan halaman kesalahan umum.
++        $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
++            return redirect()->back()
++                ->withErrors(['email' => 'Terlalu banyak percobaan masuk. Coba lagi satu menit.'])
++                ->withInput();
++        });
+     })->create();
+
+> build · big-pickle
+← Write resources/views/admin/dashboard.blade.php
+Created file successfully: resources/views/admin/dashboard.blade.php
+← Write resources/views/admin/auth/login.blade.php
+Created file successfully: resources/views/admin/auth/login.blade.php
+> build · big-pickle
+← Write resources/views/components/form/button.blade.php
+Wrote file successfully: resources/views/components/form/button.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/row-actions.blade.php
+Created file successfully: resources/views/components/admin/row-actions.blade.php
+> build · big-pickle
+← Write resources/views/admin/posts/index.blade.php
+Created file successfully: resources/views/admin/posts/index.blade.php
+← Write resources/views/components/admin/post-form.blade.php
+Created file successfully: resources/views/components/admin/post-form.blade.php
+← Write resources/views/admin/posts/edit.blade.php
+Created file successfully: resources/views/admin/posts/edit.blade.php
+← Write resources/views/admin/posts/create.blade.php
+Created file successfully: resources/views/admin/posts/create.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/announcement-form.blade.php
+Created file successfully: resources/views/components/admin/announcement-form.blade.php
+← Write resources/views/admin/announcements/index.blade.php
+Created file successfully: resources/views/admin/announcements/index.blade.php
+← Write resources/views/admin/announcements/create.blade.php
+Created file successfully: resources/views/admin/announcements/create.blade.php
+← Write resources/views/admin/announcements/edit.blade.php
+Created file successfully: resources/views/admin/announcements/edit.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/practice-site-form.blade.php
+Created file successfully: resources/views/components/admin/practice-site-form.blade.php
+> build · big-pickle
+← Write resources/views/admin/practice-sites/create.blade.php
+Created file successfully: resources/views/admin/practice-sites/create.blade.php
+← Write resources/views/admin/practice-sites/index.blade.php
+Created file successfully: resources/views/admin/practice-sites/index.blade.php
+← Write resources/views/admin/practice-sites/edit.blade.php
+Created file successfully: resources/views/admin/practice-sites/edit.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/study-program-form.blade.php
+Created file successfully: resources/views/components/admin/study-program-form.blade.php
+← Write resources/views/admin/study-programs/index.blade.php
+Created file successfully: resources/views/admin/study-programs/index.blade.php
+← Write resources/views/admin/study-programs/create.blade.php
+Created file successfully: resources/views/admin/study-programs/create.blade.php
+← Write resources/views/admin/study-programs/edit.blade.php
+Created file successfully: resources/views/admin/study-programs/edit.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/facility-form.blade.php
+Created file successfully: resources/views/components/admin/facility-form.blade.php
+← Write resources/views/admin/facilities/index.blade.php
+Created file successfully: resources/views/admin/facilities/index.blade.php
+← Write resources/views/admin/facilities/create.blade.php
+Created file successfully: resources/views/admin/facilities/create.blade.php
+← Write resources/views/admin/facilities/edit.blade.php
+Created file successfully: resources/views/admin/facilities/edit.blade.php
+> build · big-pickle
+← Write resources/views/components/admin/user-form.blade.php
+Created file successfully: resources/views/components/admin/user-form.blade.php
+← Write resources/views/admin/campus-profile/edit.blade.php
+Created file successfully: resources/views/admin/campus-profile/edit.blade.php
+← Write resources/views/admin/users/index.blade.php
+Created file successfully: resources/views/admin/users/index.blade.php
+← Write resources/views/admin/users/edit.blade.php
+Created file successfully: resources/views/admin/users/edit.blade.php
+← Write resources/views/admin/users/create.blade.php
+Created file successfully: resources/views/admin/users/create.blade.php
+> build · big-pickle
+All files are written. Now I'll check syntax, routes, build, and tests.
+$ php artisan route:list
+GET|HEAD / .. routes/web.php:14
+ GET|HEAD admin .. admin.dashboard › Admin\DashboardController@index
+ GET|HEAD admin/announcements .. admin.announcements.index › Admin\AnnouncementController@index
+ POST admin/announcements .. admin.announcements.store › Admin\AnnouncementController@store
+ GET|HEAD admin/announcements/create .. admin.announcements.create › Admin\AnnouncementController@create
+ PUT|PATCH admin/announcements/{announcement} admin.announcements.update › Admin\AnnouncementController@update
+ DELETE admin/announcements/{announcement} admin.announcements.destroy › Admin\AnnouncementController@destr…
+ GET|HEAD admin/announcements/{announcement}/edit admin.announcements.edit › Admin\AnnouncementController@edit
+ GET|HEAD admin/campus-profile .. admin.campus-profile.edit › Admin\CampusProfileController@edit
+ PUT admin/campus-profile .. admin.campus-profile.update › Admin\CampusProfileController@update
+ GET|HEAD admin/facilities .. admin.facilities.index › Admin\FacilityController@index
+ POST admin/facilities .. admin.facilities.store › Admin\FacilityController@store
+ GET|HEAD admin/facilities/create .. admin.facilities.create › Admin\FacilityController@create
+ PUT|PATCH admin/facilities/{facility} .. admin.facilities.update › Admin\FacilityController@update
+ DELETE admin/facilities/{facility} .. admin.facilities.destroy › Admin\FacilityController@destroy
+ GET|HEAD admin/facilities/{facility}/edit .. admin.facilities.edit › Admin\FacilityController@edit
+ GET|HEAD admin/posts .. admin.posts.index › Admin\PostController@index
+ POST admin/posts .. admin.posts.store › Admin\PostController@store
+ GET|HEAD admin/posts/create .. admin.posts.create › Admin\PostController@create
+ PUT|PATCH admin/posts/{post} .. admin.posts.update › Admin\PostController@update
+ DELETE admin/posts/{post} .. admin.posts.destroy › Admin\PostController@destroy
+ GET|HEAD admin/posts/{post}/edit .. admin.posts.edit › Admin\PostController@edit
+ GET|HEAD admin/practice-sites .. admin.practice-sites.index › Admin\PracticeSiteController@index
+ POST admin/practice-sites .. admin.practice-sites.store › Admin\PracticeSiteController@store
+ GET|HEAD admin/practice-sites/create .. admin.practice-sites.create › Admin\PracticeSiteController@create
+ PUT|PATCH admin/practice-sites/{practice_site} admin.practice-sites.update › Admin\PracticeSiteController@upd…
+ DELETE admin/practice-sites/{practice_site} admin.practice-sites.destroy › Admin\PracticeSiteController@de…
+ GET|HEAD admin/practice-sites/{practice_site}/edit admin.practice-sites.edit › Admin\PracticeSiteController@…
+ GET|HEAD admin/study-programs .. admin.study-programs.index › Admin\StudyProgramController@index
+ POST admin/study-programs .. admin.study-programs.store › Admin\StudyProgramController@store
+ GET|HEAD admin/study-programs/create .. admin.study-programs.create › Admin\StudyProgramController@create
+ PUT|PATCH admin/study-programs/{study_program} admin.study-programs.update › Admin\StudyProgramController@upd…
+ DELETE admin/study-programs/{study_program} admin.study-programs.destroy › Admin\StudyProgramController@de…
+ GET|HEAD admin/study-programs/{study_program}/edit admin.study-programs.edit › Admin\StudyProgramController@…
+ GET|HEAD admin/users .. admin.users.index › Admin\UserController@index
+ POST admin/users .. admin.users.store › Admin\UserController@store
+ GET|HEAD admin/users/create .. admin.users.create › Admin\UserController@create
+ PUT|PATCH admin/users/{user} .. admin.users.update › Admin\UserController@update
+ DELETE admin/users/{user} .. admin.users.destroy › Admin\UserController@destroy
+ GET|HEAD admin/users/{user}/edit .. admin.users.edit › Admin\UserController@edit
+ GET|HEAD login .. login › AuthController@showLogin
+ POST login .. AuthController@login
+ POST logout .. logout › AuthController@logout
+ GET|HEAD storage/{path} storage.local › vendor/laravel/framework/src/Illuminate/Filesystem/FilesystemService…
+ PUT storage/{path} storage.local.upload › vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem…
+ GET|HEAD up .. Illuminate\Foundation › HealthCheck
+
+ Showing [46] routes
+$ npm run build
+> build
+> vite build
+
+vite v8.4.6 building client environment for production...
+[plugin laravel:fonts] Optimized font fallbacks require the optional "fontaine" package. Install it, or set "optimizedFallbacks: false" on your fonts to disable the feature.
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+public/build/fonts-manifest.json                                             4.84 kB │ gzip:  0.71 kB
+public/build/manifest.json                                                   6.13 kB │ gzip:  0.71 kB
+public/build/assets/source-sans-3-greek-ext-wght-normal-BXZfsJY4.woff2       9.74 kB
+public/build/assets/source-sans-3-vietnamese-wght-normal-BDs68eHQ.woff2     10.36 kB
+public/build/assets/source-sans-3-cyrillic-ext-wght-normal-c-5QAGAI.woff2   10.73 kB
+public/build/assets/source-serif-4-vietnamese-wght-normal-BsaNuasd.woff2    13.50 kB
+public/build/assets/source-sans-3-greek-wght-normal-Cc-u-6OI.woff2          14.52 kB
+public/build/assets/instrument-sans-400-normal-DRC__1Mx.woff2               16.86 kB
+public/build/assets/instrument-sans-500-normal-Dk9ku72i.woff2               17.23 kB
+public/build/assets/instrument-sans-600-normal-B7fBEWYG.woff2               17.40 kB
+public/build/assets/source-serif-4-cyrillic-ext-wght-normal-DHTKMUil.woff2  18.11 kB
+public/build/assets/source-sans-3-cyrillic-wght-normal-BMDVbyM7.woff2       18.49 kB
+public/build/assets/source-serif-4-greek-wght-normal-BpXpdlRW.woff2         20.18 kB
+public/build/assets/instrument-sans-400-normal-D1W7dsQl.woff                21.24 kB
+public/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff                21.65 kB
+public/build/assets/instrument-sans-600-normal-B9e8oLYv.woff                21.67 kB
+public/build/assets/source-sans-3-latin-wght-normal-Bo_j9asI.woff2          28.87 kB
+public/build/assets/source-serif-4-cyrillic-wght-normal-B1g8a0vD.woff2      36.50 kB
+public/build/assets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2     42.21 kB
+public/build/assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2         50.93 kB
+public/build/assets/source-sans-3-latin-ext-wght-normal-C8iNium2.woff2      60.08 kB
+public/build/assets/fonts-DJjf8b9_.css                                       1.48 kB │ gzip:  0.38 kB
+public/build/assets/app-Bck9f_P4.css                                        55.51 kB │ gzip: 12.18 kB
+public/build/assets/app-CdGuk8vS.js                                         53.44 kB │ gzip: 18.80 kB
+
+✓ built in 1.27s
+> build · big-pickle
+$ php -l bootstrap/app.php
+No syntax errors detected in bootstrap/app.php
+$ php -l app/Http/Controllers/AuthController.php
+No syntax errors detected in app/Http/Controllers/AuthController.php
+$ php -l app/Http/Middleware/RoleMiddleware.php
+No syntax errors detected in app/Http/Middleware/RoleMiddleware.php
+$ php -l app/Http/Controllers/Admin/Concerns/HandlesMedia.php
+No syntax errors detected in app/Http/Controllers/Admin/Concerns/HandlesMedia.php
+$ php -l routes/web.php
+No syntax errors detected in routes/web.php
+$ php artisan test
+{"tool":"phpunit","result":"passed","tests":2,"passed":2,"assertions":2,"duration_ms":927}
+> build · big-pickle
+$ php -l app/Http/Controllers/Admin/AnnouncementController.php
+No syntax errors detected in app/Http/Controllers/Admin/AnnouncementController.php
+$ php -l app/Http/Controllers/Admin/FacilityController.php
+No syntax errors detected in app/Http/Controllers/Admin/FacilityController.php
+$ php -l app/Http/Controllers/Admin/CampusProfileController.php
+No syntax errors detected in app/Http/Controllers/Admin/CampusProfileController.php
+$ php -l app/Http/Controllers/Admin/PracticeSiteController.php
+No syntax errors detected in app/Http/Controllers/Admin/PracticeSiteController.php
+$ php -l app/Http/Controllers/Admin/DashboardController.php
+No syntax errors detected in app/Http/Controllers/Admin/DashboardController.php
+$ php -l app/Http/Controllers/Admin/PostController.php
+No syntax errors detected in app/Http/Controllers/Admin/PostController.php
+$ php -l app/Http/Controllers/Admin/StudyProgramController.php
+No syntax errors detected in app/Http/Controllers/Admin/StudyProgramController.php
+$ php -l app/Http/Controllers/Admin/UserController.php
+No syntax errors detected in app/Http/Controllers/Admin/UserController.php
+> build · big-pickle
+$ php -l app/Http/Requests/CampusProfileRequest.php
+No syntax errors detected in app/Http/Requests/CampusProfileRequest.php
+$ php -l app/Http/Requests/StudyProgramRequest.php
+No syntax errors detected in app/Http/Requests/StudyProgramRequest.php
+$ php -l app/Http/Requests/UserRequest.php
+No syntax errors detected in app/Http/Requests/UserRequest.php
+$ php -l app/Http/Requests/AnnouncementRequest.php
+No syntax errors detected in app/Http/Requests/AnnouncementRequest.php
+$ php -l app/Http/Requests/FacilityRequest.php
+No syntax errors detected in app/Http/Requests/FacilityRequest.php
+$ php -l app/Http/Requests/PracticeSiteRequest.php
+No syntax errors detected in app/Http/Requests/PracticeSiteRequest.php
+$ php -l app/Http/Requests/PostRequest.php
+No syntax errors detected in app/Http/Requests/PostRequest.php
+> build · big-pickle
+$ php artisan view:cache
+INFO Blade templates cached successfully.
+> build · big-pickle
+$ php artisan migrate:status
+Migration name .. Batch / Status 
+ 0001_01_01_000000_create_users_table .. [1] Ran 
+ 0001_01_01_000001_create_cache_table .. [1] Ran 
+ 0001_01_01_000002_create_jobs_table .. [1] Ran 
+ 2026_12_24_000001_add_role_to_users_table .. [1] Ran 
+ 2026_12_24_000002_create_study_programs_table .. [1] Ran 
+ 2026_12_24_000003_create_practice_sites_table .. [1] Ran 
+ 2026_12_24_000004_create_practice_site_study_program_table .. [1] Ran 
+ 2026_12_24_000005_create_posts_table .. [1] Ran 
+ 2026_12_24_000006_create_announcements_table .. [1] Ran 
+ 2026_12_24_000007_create_facilities_table .. [1] Ran 
+ 2026_12_24_000008_create_campus_profiles_table .. [1] Ran
+$ php artisan view:clear
+INFO Compiled views cleared successfully.
+> build · big-pickle
+I'll run a temporary smoke test to verify the views, validation, and guards end-to-end, then remove it.
+← Write tests/Feature/B2SmokeTest.php
+Created file successfully: tests/Feature/B2SmokeTest.php
+> build · big-pickle
+← Edit tests/Feature/B2SmokeTest.php
+Index: tests/Feature/B2SmokeTest.php
+===================================================================
+--- tests/Feature/B2SmokeTest.php
++++ tests/Feature/B2SmokeTest.php
+@@ -202,7 +202,6 @@
+             'welcome' => 'Sambutan', 'vision' => 'Visi', 'mission' => 'Misi',
+         ])->assertRedirect('/admin/campus-profile');
+         $this->assertSame(1, CampusProfile::count());
+         $this->assertSame('Selamat datang', CampusProfile::first()->hero_title);
+-        $this->assertDatabaseHas('announcements', ['id' => 0]);
+     }
+ }
+
+> build · big-pickle
+$ php artisan test
+{"tool":"phpunit","result":"failed","tests":8,"passed":7,"assertions":61,"duration_ms":24861,"failed":1,"failures":[{"test":"Tests\\Feature\\B2SmokeTest::test_guards_and_campus_profile","file":"C:\\Users\\muham\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\tests\\Feature\\B2SmokeTest.php","line":181,"message":"Session is missing expected key [errors].\nFailed asserting that false is true.","trace":["C:\\Users\\muham\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponseAssert.php:50","C:\\Users\\muham\\Drive Saya\\Semester 3\\Desain Web\\p16\\portal-stikes-C030325073\\tests\\Feature\\B2SmokeTest.php:181"]}]}
+> build · big-pickle
+→ Read tests/Feature/B2SmokeTest.php [offset=165, limit=30]
+> build · big-pickle
+→ Read tests/Feature/B2SmokeTest.php [offset=190, limit=20]
+Error: Transport: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()

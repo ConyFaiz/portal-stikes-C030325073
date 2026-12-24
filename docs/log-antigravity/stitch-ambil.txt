@@ -1,0 +1,11 @@
+PROMPT
+Untuk proyek Stitch 10076316374028758858: panggil list_screens, lalu get_screen untuk SETIAP layar. Balas hanya dengan satu baris JSON per layar tanpa penjelasan lain, berisi: {"id": ..., "title": ..., "html": <downloadUrl kode HTML>, "png": <downloadUrl screenshot>, "width": ..., "height": ...}. Salin URL utuh tanpa dipotong.
+
+
+JAWABAN
+{"id": "node_15168967152411170340", "title": "Beranda — STIKES Bina Meratus", "html": null, "png": null, "width": 1280, "height": 3411, "htmlFile": "projects/10076316374028758858/files/node_15168967152411170340"}
+{"id": "node_13721719879288707673", "title": "Lahan Praktik Klinik — STIKES Bina Meratus", "html": null, "png": null, "width": 1280, "height": 2067, "htmlFile": "projects/10076316374028758858/files/node_13721719879288707673"}
+{"id": "node_13650461249151154421", "title": "Detail Lahan Praktik — RS Contoh Meratus", "html": null, "png": null, "width": 1280, "height": 1855, "htmlFile": "projects/10076316374028758858/files/node_13650461249151154421"}
+{"id": "node_655066177579510100", "title": "Program Studi — S1 Keperawatan", "html": null, "png": null, "width": 1280, "height": 1960, "htmlFile": "projects/10076316374028758858/files/node_655066177579510100"}
+{"id": "node_10883205515696906662", "title": "Admin — Lahan Praktik", "html": null, "png": null, "width": 1280, "height": 1024, "htmlFile": "projects/10076316374028758858/files/node_10883205515696906662"}
+{"id": "node_3334698754100764324", "title": "Admin — Tambah Lahan Praktik", "html": null, "png": null, "width": 1280, "height": 1024, "htmlFile": "projects/10076316374028758858/files/node_3334698754100764324"}
