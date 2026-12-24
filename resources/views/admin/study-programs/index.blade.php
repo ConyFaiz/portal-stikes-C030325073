@@ -34,7 +34,7 @@
     <div class="mt-5 space-y-3 md:hidden">
         @forelse ($programs as $program)
             <div class="rounded-lg border border-brand/15 bg-white p-4">
-                <p class="font-semibold">{{ $program->degree }} {{ $program->name }}</p>
+                <p class="font-semibold">{{ $program->name }}</p>
                 <p class="mt-1 text-xs text-muted">{{ $program->practice_sites_count }} lahan praktik</p>
                 <div class="mt-3">
                     <x-admin.row-actions :edit="route('admin.study-programs.edit', $program)" :delete="route('admin.study-programs.destroy', $program)" :name="$program->name" />

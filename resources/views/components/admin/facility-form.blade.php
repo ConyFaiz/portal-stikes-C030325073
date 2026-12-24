@@ -15,7 +15,7 @@
             <x-admin.image :path="$facility->photo_path" :alt="$facility->name" class="h-28 w-48 rounded-lg border border-brand/15 object-cover" />
         </div>
     @endif
-    <x-form.file name="photo" label="Ganti foto" />
+    <x-form.file name="photo" :label="$facility?->photo_path ? 'Ganti foto' : 'Foto'" />
 
     <div class="flex flex-wrap gap-2">
         <x-form.button>Simpan</x-form.button>

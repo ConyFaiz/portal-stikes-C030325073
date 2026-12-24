@@ -22,10 +22,10 @@
                 <x-admin.image :path="$site->photo_path" :alt="$site->name" class="h-28 w-48 rounded-lg border border-brand/15 object-cover" />
             </div>
         @endif
-        <x-form.file name="photo" label="Ganti foto" />
+        <x-form.file name="photo" :label="$site?->photo_path ? 'Ganti foto' : 'Foto'" />
 
         <label class="flex items-center gap-2 text-sm font-semibold text-ink">
-            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $site?->is_active ?? true)) class="h-4 w-4 rounded border-brand/30 text-brand focus:ring-brand">
+            <input type="checkbox" name="is_active" value="1" @checked(old('name') === null ? ($site?->is_active ?? true) : old('is_active')) class="h-4 w-4 rounded border-brand/30 text-brand focus:ring-brand">
             Aktif (tampil di halaman publik)
         </label>
         @error('is_active')
@@ -57,7 +57,7 @@
                             @checked($checked)
                             class="h-4 w-4 rounded border-brand/30 text-brand focus:ring-brand"
                         >
-                        <span>{{ $program->degree }} {{ $program->name }}</span>
+                        <span>{{ $program->name }}</span>
                     </label>
                     <div class="flex items-center gap-2">
                         <label for="quota-{{ $program->id }}" class="text-xs font-semibold text-muted">Kuota</label>

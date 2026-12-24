@@ -17,7 +17,7 @@
             <x-admin.image :path="$post->cover_path" :alt="$post->title" class="h-28 w-48 rounded-lg border border-brand/15 object-cover" />
         </div>
     @endif
-    <x-form.file name="cover" label="Ganti sampul" />
+    <x-form.file name="cover" :label="$post?->cover_path ? 'Ganti sampul' : 'Sampul'" />
 
     <div class="flex flex-wrap gap-2">
         <x-form.button>Simpan</x-form.button>
