@@ -1,0 +1,31 @@
+$ php artisan migrate --seed --env=supabase --force
+
+ INFO Nothing to migrate. 
+
+ INFO Seeding database. 
+
+$ php artisan migrate:status --env=supabase
+
+ Migration name .. Batch / Status 
+ 0001_01_01_000000_create_users_table .. [1] Ran 
+ 0001_01_01_000001_create_cache_table .. [1] Ran 
+ 0001_01_01_000002_create_jobs_table .. [1] Ran 
+ 2026_12_24_000001_add_role_to_users_table .. [1] Ran 
+ 2026_12_24_000002_create_study_programs_table .. [1] Ran 
+ 2026_12_24_000003_create_practice_sites_table .. [1] Ran 
+ 2026_12_24_000004_create_practice_site_study_program_table .. [1] Ran 
+ 2026_12_24_000005_create_posts_table .. [1] Ran 
+ 2026_12_24_000006_create_announcements_table .. [1] Ran 
+ 2026_12_24_000007_create_facilities_table .. [1] Ran 
+ 2026_12_24_000008_create_campus_profiles_table .. [1] Ran 
+
+Jumlah data di PostgreSQL:
+pgsql
+users: 2
+study_programs: 4
+practice_sites: 12
+practice_site_study_program: 22
+posts: 6
+announcements: 4
+facilities: 6
+campus_profiles: 1
