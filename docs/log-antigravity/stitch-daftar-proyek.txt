@@ -1,0 +1,22 @@
+PROMPT
+Panggil tool list_projects dari server MCP stitch, lalu tampilkan nama dan ID proyek yang namanya memuat "STIKES". Setelah itu panggil list_screens untuk proyek 10076316374028758858 dan tampilkan judul serta ID tiap layar.
+
+JAWABAN
+Berikut hasil pemanggilan tool MCP `stitch`:
+
+### 1. Proyek yang Memuat "STIKES" (`list_projects`)
+| Nama Proyek | ID Proyek |
+| :--- | :--- |
+| STIKES Bina Meratus Website | `10076316374028758858` |
+
+---
+
+### 2. Daftar Layar pada Proyek `10076316374028758858` (`list_screens`)
+| No | Judul Layar | ID Layar |
+| :-: | :--- | :--- |
+| 1 | Beranda — STIKES Bina Meratus | `node_15168967152411170340` |
+| 2 | Lahan Praktik Klinik — STIKES Bina Meratus | `node_13721719879288707673` |
+| 3 | Detail Lahan Praktik — RS Contoh Meratus | `node_13650461249151154421` |
+| 4 | Program Studi — S1 Keperawatan | `node_655066177579510100` |
+| 5 | Admin — Lahan Praktik | `node_10883205515696906662` |
+| 6 | Admin — Tambah Lahan Praktik | `node_3334698754100764324` |

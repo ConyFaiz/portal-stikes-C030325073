@@ -103,10 +103,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex">
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col lg:flex-row">
 
-  <!-- Menu Samping (identik dengan Admin Lahan Praktik) -->
-  <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-hover flex flex-col justify-between p-gutter-md">
+  <!-- Bilah Atas Mobile/Tablet (<1024px) -->
+  <header class="lg:hidden bg-primary text-on-primary border-b border-primary-hover px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+    <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">STIKES Bina Meratus</span>
+    <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center gap-gutter-xs border border-primary-hover bg-primary-hover text-on-primary px-gutter-md py-1.5 rounded font-label text-label-md cursor-pointer">
+      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">menu</span>
+      <span data-design-text-token="label-md">Menu</span>
+    </button>
+  </header>
+
+  <!-- Panel Menu Mobile/Tablet (<1024px) -->
+  <div id="mobile-nav-drawer" hidden class="lg:hidden bg-primary text-on-primary border-b border-primary-hover p-gutter-md flex flex-col gap-gutter-md">
+    <nav aria-label="Menu admin mobile" class="flex flex-col gap-gutter-xs">
+      <a href="AdminLahanPraktik.html#dasbor" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Dasbor</a>
+      <a href="AdminLahanPraktik.html#berita" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Berita</a>
+      <a href="AdminLahanPraktik.html#pengumuman" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Pengumuman</a>
+      <a href="AdminLahanPraktik.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-card text-primary font-label text-label-md">Lahan Praktik</a>
+      <a href="AdminLahanPraktik.html#program-studi" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Program Studi</a>
+      <a href="AdminLahanPraktik.html#fasilitas" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Fasilitas</a>
+      <a href="AdminLahanPraktik.html#profil-kampus" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Profil Kampus</a>
+      <a href="AdminLahanPraktik.html#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Pengguna</a>
+    </nav>
+    <div class="pt-gutter-sm border-t border-primary-hover flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span class="font-label text-label-md text-on-primary">Nadia Kusuma</span>
+        <span class="font-body text-body-sm text-on-primary-muted">Staf Akademik</span>
+      </div>
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-gutter-xs border border-primary-hover bg-primary-hover text-on-primary px-gutter-md py-1.5 rounded font-label text-label-sm">Keluar</a>
+    </div>
+  </div>
+
+  <!-- Menu Samping (Sidebar Desktop >=1024px) -->
+  <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-hover flex-col justify-between p-gutter-md">
     <div class="flex flex-col gap-gutter-lg">
       <div class="px-gutter-sm pt-gutter-xs pb-gutter-md border-b border-primary-hover flex flex-col">
         <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">STIKES Bina Meratus</span>
@@ -162,7 +192,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </aside>
 
   <!-- Konten Utama -->
-  <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+  <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
 
     <!-- Header Halaman -->
     <header class="flex flex-col gap-gutter-xs pb-gutter-md border-b border-outline-variant">
@@ -174,7 +204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <!-- Formulir Satu Kolom -->
-    <form id="form-tambah-lahan" class="max-w-2xl bg-surface-card border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md" novalidate>
+    <form id="form-tambah-lahan" class="w-full lg:max-w-2xl bg-surface-card border border-outline-variant rounded p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md" novalidate>
 
       <!-- Nama lahan -->
       <div class="flex flex-col gap-gutter-xs">
@@ -405,6 +435,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           validateQuota(chk.getAttribute("data-prodi-check"));
         });
       });
+
+      const btnMobileMenu = document.getElementById("btn-mobile-menu");
+      const mobileDrawer = document.getElementById("mobile-nav-drawer");
+      if (btnMobileMenu && mobileDrawer) {
+        btnMobileMenu.addEventListener("click", function () {
+          const isOpen = !mobileDrawer.classList.contains("hidden");
+          mobileDrawer.classList.toggle("hidden", isOpen);
+          btnMobileMenu.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
     })();
   </script>
 

@@ -107,13 +107,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Header Putih (identik dengan Beranda & Lahan Praktik) -->
   <header class="bg-surface-card border-b border-outline-variant sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
-      <a href="../beranda/Beranda.html" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
-        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">STIKES Bina Meratus</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../beranda/Beranda.html" class="min-w-0 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary truncate">STIKES Bina Meratus</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted truncate">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
       </a>
 
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-lg">
+      <button id="btn-public-menu" type="button" aria-expanded="false" aria-controls="public-mobile-nav" class="lg:hidden shrink-0 inline-flex items-center gap-gutter-xs bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle px-gutter-md py-1.5 rounded font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        <span>Menu</span>
+      </button>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
         <a href="../beranda/Beranda.html" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
           <span data-design-text-token="label-md">Beranda</span>
         </a>
@@ -137,6 +142,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </nav>
     </div>
+
+    <nav id="public-mobile-nav" aria-label="Navigasi seluler" class="hidden lg:hidden border-t border-outline-variant bg-surface-card px-page-margin py-gutter-sm flex flex-col gap-1">
+      <a href="../beranda/Beranda.html" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Beranda</a>
+      <a href="../beranda/Beranda.html#sambutan" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Profil</a>
+      <a href="../beranda/Beranda.html#program-studi" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Program Studi</a>
+      <a href="../lahan-praktik/LahanPraktikKlinik.html" aria-current="page" class="px-gutter-sm py-2 rounded bg-primary-tint text-on-primary-tint font-label text-label-md">Lahan Praktik</a>
+      <a href="../beranda/Beranda.html#berita-pengumuman" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Berita</a>
+      <a href="../beranda/Beranda.html#pengumuman" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Pengumuman</a>
+      <a href="../beranda/Beranda.html#fasilitas" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Fasilitas</a>
+    </nav>
   </header>
 
   <main class="flex-1">
@@ -173,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Foto Lebar (ringkas agar tabel kuota terlihat tanpa menggulir jauh) -->
         <div class="rounded overflow-hidden border border-outline-variant bg-surface">
-          <img src="assets/daftar-lahan-praktik-1.jpg" alt="Gedung RS Contoh Meratus di Banjarbaru" class="w-full h-60 object-cover" data-stitch-original-src="c93e4ab9eba96cb8===../../images/lahan_rs_meratus.jpg">
+          <img src="assets/daftar-lahan-praktik-1.jpg" alt="Gedung RS Contoh Meratus di Banjarbaru" class="w-full h-60 object-cover" data-stitch-original-src="a8f26a9f3f96c32e===../../images/lahan_rs_meratus.jpg">
         </div>
 
       </div>
@@ -403,6 +418,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const btnPublicMenu = document.getElementById("btn-public-menu");
+      const publicMobileNav = document.getElementById("public-mobile-nav");
+      if (btnPublicMenu && publicMobileNav) {
+        btnPublicMenu.addEventListener("click", function () {
+          const isOpen = !publicMobileNav.classList.contains("hidden");
+          publicMobileNav.classList.toggle("hidden", isOpen);
+          btnPublicMenu.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
+    })();
+  </script>
 
 
 

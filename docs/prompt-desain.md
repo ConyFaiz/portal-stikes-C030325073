@@ -108,12 +108,14 @@ Tombol "Simpan" dan "Batal" di bawah.
 
 ## Daftar revisi
 
-Soal meminta minimal dua revisi. Isi tabel ini setelah melihat hasil Stitch, dengan masalah yang benar-benar ditemukan.
+Soal meminta minimal dua revisi. Tabel ini berisi masalah yang ditemukan dengan merender tiap layar di lebar 360 px dan 1366 px.
 
 | No | Tanggal | Halaman | Masalah yang terlihat | Prompt revisi | Tangkapan layar |
 |:--|:--|:--|:--|:--|:--|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | 24-12-2026 | Admin: daftar dan formulir lahan praktik | Di lebar 360 px isi halaman selebar 590 px dan 502 px, jadi harus digeser ke samping karena menu samping tetap tampil | Sembunyikan menu samping di bawah 1024 px dan ganti dengan bilah atas bertombol "Menu"; tabel menjadi kartu di bawah 768 px; formulir selebar layar | Sebelum: `docs/screenshots/stitch/sebelum-revisi/`. Sesudah: `docs/screenshots/stitch/`, lebar isi 360 px |
+| 2 | 24-12-2026 | Empat layar publik | Tujuh menu memakan tiga baris di HP; foto RS Contoh Meratus memuat papan nama rumah sakit lain; tiga kartu lahan tanpa foto | Satu tombol "Menu" di bawah 1024 px; foto gedung tanpa tulisan; isi tiga foto kosong | Sebelum dan sesudah di folder yang sama |
+
+Yang belum beres setelah revisi 2: tiga foto kartu di ekspor HTML masih kosong karena alamatnya sementara di server Google. Di aplikasi, foto diambil dari Supabase Storage, jadi masalah ini tidak terbawa.
 
 Yang diperiksa pada tiap hasil:
 

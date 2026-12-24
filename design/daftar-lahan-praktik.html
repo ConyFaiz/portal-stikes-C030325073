@@ -107,13 +107,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Header Putih (identik dengan Beranda) -->
   <header class="bg-surface-card border-b border-outline-variant sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
-      <a href="../beranda/Beranda.html" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
-        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">STIKES Bina Meratus</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="../beranda/Beranda.html" class="min-w-0 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary truncate">STIKES Bina Meratus</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted truncate">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
       </a>
 
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-lg">
+      <button id="btn-public-menu" type="button" aria-expanded="false" aria-controls="public-mobile-nav" class="lg:hidden shrink-0 inline-flex items-center gap-gutter-xs bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle px-gutter-md py-1.5 rounded font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        <span>Menu</span>
+      </button>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
         <a href="../beranda/Beranda.html" class="font-label text-label-md text-on-surface hover:text-primary pb-1 transition-colors duration-state-change ease-state-change">
           <span data-design-text-token="label-md">Beranda</span>
         </a>
@@ -137,6 +142,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </nav>
     </div>
+
+    <nav id="public-mobile-nav" aria-label="Navigasi seluler" class="hidden lg:hidden border-t border-outline-variant bg-surface-card px-page-margin py-gutter-sm flex flex-col gap-1">
+      <a href="../beranda/Beranda.html" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Beranda</a>
+      <a href="../beranda/Beranda.html#sambutan" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Profil</a>
+      <a href="../beranda/Beranda.html#program-studi" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Program Studi</a>
+      <a href="#daftar-lahan" aria-current="page" class="px-gutter-sm py-2 rounded bg-primary-tint text-on-primary-tint font-label text-label-md">Lahan Praktik</a>
+      <a href="../beranda/Beranda.html#berita-pengumuman" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Berita</a>
+      <a href="../beranda/Beranda.html#pengumuman" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Pengumuman</a>
+      <a href="../beranda/Beranda.html#fasilitas" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Fasilitas</a>
+    </nav>
   </header>
 
   <main id="daftar-lahan" class="flex-1">
@@ -239,7 +254,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Kartu 1 -->
           <article data-lahan-card data-prodi="S1 Keperawatan" data-jenis="Rumah Sakit" data-kota="Banjarbaru" data-nama="RS Contoh Meratus" class="bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col h-full">
-            <img src="assets/daftar-lahan-praktik-1.jpg" alt="Gedung RS Contoh Meratus di Banjarbaru" class="w-full h-48 object-cover" data-stitch-original-src="c93e4ab9eba96cb8===../../images/lahan_rs_meratus.jpg">
+            <img src="assets/daftar-lahan-praktik-1.jpg" alt="Gedung RS Contoh Meratus di Banjarbaru" class="w-full h-48 object-cover" data-stitch-original-src="a8f26a9f3f96c32e===../../images/lahan_rs_meratus.jpg">
             <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Rumah Sakit</span>
@@ -359,7 +374,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Kartu 7 -->
           <article data-lahan-card data-prodi="S1 Keperawatan" data-jenis="Puskesmas" data-kota="Banjarbaru" data-nama="Puskesmas Contoh Landasan Ulin" class="bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col h-full">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoDH_iZDE_rCE4ulOwwReUggQZ52le6QSDp3iSRMgnwXKbbUUunTrZwl24PWZ6ONcZzAcU5_6bci1A6uO6h89PnjbSto-LA84UUCOWqKxebrfxx8XXItRD-51X1Ce4q5kqV2whNMFpBf77cAvZDbt90zX5RCBUHtOHRj7F_PMoKH1O9Eh_0mRRl7DTdG2DNhmRpByFjGNXf63UKmzEoBR_asELsuAAgXtIcHelR99OJM1F3I3eo8zSXutexyh2QDR3VZA" alt="Ruang pelayanan Puskesmas Contoh Landasan Ulin" class="w-full h-48 object-cover" data-stitch-original-src="534694777bb0e2a9===../../images/facility_lab_keperawatan.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBe4qtz-wnWDkh25fqgdKg_cuRkV0wUgJu6_zCl09c1Ly7QxmivbPhIl_cgTPSXZQEyrKHoyI0H1nADgwek-agPMhwYUMCgX3ujocHzRbdwQ4OuJomJFV9uIMNW-BhLtBoJpYwqwiH88yvLSt_6cOLvtiHLOgHEwFwb_iIeN8kJZT-xQXsr59imT_XwKy1DsyKvX5_TFE_QAkdtsTF0OU0SIh8mIwRS1KiGsQcafRPNKdi4Sypadq8Y1PlKxnYGSw" alt="Gedung Puskesmas Contoh Landasan Ulin di Banjarbaru" class="w-full h-48 object-cover" data-stitch-original-src="7d55842da6c716cc===../../images/lahan_puskesmas_ulin.jpg">
             <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Puskesmas</span>
@@ -379,7 +394,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Kartu 8 -->
           <article data-lahan-card data-prodi="S1 Farmasi" data-jenis="Rumah Sakit" data-kota="Kabupaten Banjar" data-nama="RS Contoh Martapura Selatan" class="bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col h-full">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbJEylEbpy9glzeessK5yXsxWjw-Nx9_u_AnHoZR2S_LH2l0MDcVgcJYi7A1uVwXIZ3f_dIiJi4Cc4hSaRWl3uWyEjFVKULAlj2f8O1ztkV9fi3hBlKUnGwiCT7eBcjgnpnIoWRoV2hRTwpQQwK3WMkNCDc50MKlBwcvCowON1Ob5YqbXxUEquv0lj1IQaI4CZq4JmqeILokZ8sBtW3AJ5mIkiPzmx9NuPHYytAlLOr0OBLFiyot-QYcPVERoQ" alt="Instalasi farmasi RS Contoh Martapura Selatan" class="w-full h-48 object-cover" data-stitch-original-src="1240a74273b48d24===../../images/facility_lab_farmasi.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVhk-T6xo5AkTB2nLydLGoEu4Vukn0ol_zMcveL9brGHohwqHOUmA7ILoY23gFC1BKbofnLMgo_-VzrnzNatb7do8iQpbOBeNsu2dLOX2bFpkhnzoS72SH49VwNkrZ_IATKCgCCgC0jM2VE0TEJ9YeQkV5tbOtktD1BHov8wDCpRPlT6xB8HaGn8vz_s6vKzUvoX_jW63MVki-z9-JVWeMZvEPsDXWiB4gzFf7hakbXENKEVDI6U-400rx7rw" alt="Gedung RS Contoh Martapura Selatan di Kabupaten Banjar" class="w-full h-48 object-cover" data-stitch-original-src="76ab01a5d7ce61e9===../../images/lahan_rs_martapura.jpg">
             <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Rumah Sakit</span>
@@ -399,7 +414,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Kartu 9 -->
           <article data-lahan-card data-prodi="D4 Teknologi Laboratorium Medis" data-jenis="Klinik" data-kota="Hulu Sungai Selatan" data-nama="Klinik Utama Contoh Kandangan" class="bg-surface-card border border-outline-variant rounded overflow-hidden flex flex-col h-full">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFsOv9jrp8amlIimSRGu0_G2I9gGpnzNV88nDWOYeeev3I8eyFtwlwp-bGz9bRyJ_ZtOAkKRBMKXNPNiR6OQ5-HEv86DOv-8Hw1HHA8T_S4R1D3TJ2Bmbyct0fRy8pPqf6ybRYHPSQ5r14dV5J2E4y-vaFGX_1Y4jKOGigGv0m2RuW5ZlB-A22dqt9ZGXF-7akSH1CM8k55xCMdEx__u6DOpHXHKWs6Cvx-d3DiBX1tLjPtQ" alt="Diskusi tim medis di Klinik Utama Contoh Kandangan" class="w-full h-48 object-cover" data-stitch-original-src="ec77b8e3744a15a8===../../images/news_main.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPgndkQzguZDQSDqltrqGD_OUHTjBjUzX6HPs-tVc7HkAPuJsUxn8CH8Riw-ZMUikD-pD-tAL9Os-DRuzR8YEPXyzL-WsyOXZpMmLBS5lHZgiIvI469GPUsK1s4UJIXhc64mqevFBQKoP3sRnB76TwvWLCdQVRcaGTzB-UbINl0pS4LuI9PzwcsziyuihkQcSNor3LXjscflFU0Yazd5Nrc3UryK071W7YB6UZhb6lCcF0XUbxZN11tvYj8879DfUP" alt="Ruang tunggu Klinik Utama Contoh Kandangan" class="w-full h-48 object-cover" data-stitch-original-src="eada3119f8e9012b===../../images/lahan_klinik_kandangan.jpg">
             <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Klinik</span>
@@ -692,6 +707,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       render();
+
+      const btnPublicMenu = document.getElementById("btn-public-menu");
+      const publicMobileNav = document.getElementById("public-mobile-nav");
+      if (btnPublicMenu && publicMobileNav) {
+        btnPublicMenu.addEventListener("click", function () {
+          const isOpen = !publicMobileNav.classList.contains("hidden");
+          publicMobileNav.classList.toggle("hidden", isOpen);
+          btnPublicMenu.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
     })();
   </script>
 

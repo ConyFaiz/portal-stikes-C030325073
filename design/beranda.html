@@ -107,13 +107,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- 1. Header Putih -->
   <header class="bg-surface-card border-b border-outline-variant sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg">
-      <a href="#beranda" class="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
-        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">STIKES Bina Meratus</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="#beranda" class="min-w-0 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary truncate">STIKES Bina Meratus</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted truncate">Sekolah Tinggi Ilmu Kesehatan · Kalimantan Selatan</span>
       </a>
 
-      <nav aria-label="Navigasi utama" class="flex flex-wrap items-center gap-gutter-lg">
+      <button id="btn-public-menu" type="button" aria-expanded="false" aria-controls="public-mobile-nav" class="lg:hidden shrink-0 inline-flex items-center gap-gutter-xs bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle px-gutter-md py-1.5 rounded font-label text-label-md cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        <span>Menu</span>
+      </button>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-lg">
         <a href="#beranda" aria-current="page" class="font-label text-label-md text-primary border-b-2 border-primary pb-1 transition-colors duration-state-change ease-state-change">
           <span data-design-text-token="label-md">Beranda</span>
         </a>
@@ -137,6 +142,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </nav>
     </div>
+
+    <nav id="public-mobile-nav" aria-label="Navigasi seluler" class="hidden lg:hidden border-t border-outline-variant bg-surface-card px-page-margin py-gutter-sm flex flex-col gap-1">
+      <a href="#beranda" aria-current="page" class="px-gutter-sm py-2 rounded bg-primary-tint text-on-primary-tint font-label text-label-md">Beranda</a>
+      <a href="#sambutan" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Profil</a>
+      <a href="#program-studi" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Program Studi</a>
+      <a href="#pencarian-lahan" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Lahan Praktik</a>
+      <a href="#berita-pengumuman" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Berita</a>
+      <a href="#pengumuman" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Pengumuman</a>
+      <a href="#fasilitas" class="px-gutter-sm py-2 rounded text-on-surface hover:bg-surface-subtle font-label text-label-md">Fasilitas</a>
+    </nav>
   </header>
 
   <main id="beranda">
@@ -586,6 +601,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           renderHasil();
         });
       });
+
+      const btnPublicMenu = document.getElementById("btn-public-menu");
+      const publicMobileNav = document.getElementById("public-mobile-nav");
+      if (btnPublicMenu && publicMobileNav) {
+        btnPublicMenu.addEventListener("click", function () {
+          const isOpen = !publicMobileNav.classList.contains("hidden");
+          publicMobileNav.classList.toggle("hidden", isOpen);
+          btnPublicMenu.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
     })();
   </script>
 

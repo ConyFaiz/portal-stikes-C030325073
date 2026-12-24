@@ -44,6 +44,9 @@ Baca AGENTS.md dan docs/PRD.md bagian 6 dan 11.
 2. Buat feature test T1 sampai T8 persis seperti PRD bagian 11, satu method untuk tiap nomor, dengan nama method yang menyebut nomornya.
 3. Test memakai database portal_stikes_test di MySQL, diatur di phpunit.xml, supaya data lokal tidak terhapus.
 
+4. Foto contoh sudah ada di database/seeders/images (hero, ketua, diskusi, lab-keperawatan, lab-farmasi, perpustakaan, rumah-sakit, puskesmas, klinik, apotek, laboratorium, rawat-inap, semuanya .jpg). Seeder menyalinnya ke disk config('filesystems.media') di folder "contoh", lalu mengisi kolom foto lahan praktik, sampul berita, foto fasilitas, dan foto ketua dengan path itu. Satu foto boleh dipakai beberapa data. Seeder boleh dijalankan ulang tanpa membuat data ganda.
+5. Pengaman hapus mengirim pesan lewat with('error'), jadi test memeriksanya dengan assertSessionHas('error').
+
 Terakhir jalankan php artisan test dan laporkan hasilnya apa adanya. Kalau ada yang gagal, cari penyebabnya dulu.
 ```
 
@@ -54,3 +57,5 @@ Terakhir jalankan php artisan test dan laporkan hasilnya apa adanya. Kalau ada y
 | 1 | B1 | Sesi berhenti sebelum model dibuat | Log berhenti di batas 20 permintaan per hari Gemini gratis | Dilanjutkan dengan prompt B1-lanjutan memakai model `opencode/big-pickle` |
 | 2 | B1 | Judul yang hanya berisi simbol menghasilkan slug kosong | Membaca trait `HasUniqueSlug` | Ditambah nama cadangan `tanpa-judul` |
 | 3 | B2 | Satu uji sementara gagal: `Session is missing expected key [errors]` | Membandingkan uji dengan controller: pengaman hapus mengirim pesan lewat `with('error')`, bukan `withErrors()` | Controller sudah benar; uji resmi di B3 memakai `assertSessionHas('error')` |
+| 4 | B3 | T5 hanya menguji query di model, dan T6 lulus karena halaman publik memang belum ada | Membaca isi `PrdTest.php`, bukan hanya hasil "passed" | Setelah F2, T5 membuka `/lahan-praktik?prodi=...` dan T6 juga memastikan data yang aktif menghasilkan 200 |
+| 5 | B3 | Data contoh kaku ("Kota Meratus Contoh") dan ada slug salah ketik `seyeleksi` | Membaca seeder | Kota diganti kabupaten/kota di Kalimantan Selatan, teks dirapikan, nama lahan tetap fiktif |

@@ -103,10 +103,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
 </head>
-<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex">
+<body class="min-h-screen bg-surface text-on-surface font-body antialiased flex flex-col lg:flex-row">
 
-  <!-- 1. Menu Samping (Sidebar) -->
-  <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-hover flex flex-col justify-between p-gutter-md">
+  <!-- Bilah Atas Mobile/Tablet (<1024px) -->
+  <header class="lg:hidden bg-primary text-on-primary border-b border-primary-hover px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+    <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">STIKES Bina Meratus</span>
+    <button id="btn-mobile-menu" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center gap-gutter-xs border border-primary-hover bg-primary-hover text-on-primary px-gutter-md py-1.5 rounded font-label text-label-md cursor-pointer">
+      <span class="material-symbols-outlined text-title-sm" aria-hidden="true">menu</span>
+      <span data-design-text-token="label-md">Menu</span>
+    </button>
+  </header>
+
+  <!-- Panel Menu Mobile/Tablet (<1024px) -->
+  <div id="mobile-nav-drawer" hidden class="lg:hidden bg-primary text-on-primary border-b border-primary-hover p-gutter-md flex flex-col gap-gutter-md">
+    <nav aria-label="Menu admin mobile" class="flex flex-col gap-gutter-xs">
+      <a href="#dasbor" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Dasbor</a>
+      <a href="#berita" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Berita</a>
+      <a href="#pengumuman" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Pengumuman</a>
+      <a href="#lahan-praktik" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-surface-card text-primary font-label text-label-md">Lahan Praktik</a>
+      <a href="#program-studi" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Program Studi</a>
+      <a href="#fasilitas" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Fasilitas</a>
+      <a href="#profil-kampus" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Profil Kampus</a>
+      <a href="#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded font-label text-label-md text-on-primary-muted hover:bg-primary-hover hover:text-on-primary">Pengguna</a>
+    </nav>
+    <div class="pt-gutter-sm border-t border-primary-hover flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <span class="font-label text-label-md text-on-primary">Nadia Kusuma</span>
+        <span class="font-body text-body-sm text-on-primary-muted">Staf Akademik</span>
+      </div>
+      <a href="../beranda/Beranda.html" class="inline-flex items-center gap-gutter-xs border border-primary-hover bg-primary-hover text-on-primary px-gutter-md py-1.5 rounded font-label text-label-sm">Keluar</a>
+    </div>
+  </div>
+
+  <!-- 1. Menu Samping (Sidebar Desktop >=1024px) -->
+  <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-primary text-on-primary border-r border-primary-hover flex-col justify-between p-gutter-md">
     <div class="flex flex-col gap-gutter-lg">
       <!-- Identitas Panel -->
       <div class="px-gutter-sm pt-gutter-xs pb-gutter-md border-b border-primary-hover flex flex-col">
@@ -165,7 +195,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </aside>
 
   <!-- Konten Utama Admin (Lebih Padat) -->
-  <main id="lahan-praktik" class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-md">
+  <main id="lahan-praktik" class="flex-1 min-w-0 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
 
     <!-- 2. Judul Halaman, Kolom Pencarian, dan Tombol "Tambah lahan" -->
     <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
@@ -174,11 +204,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kelola daftar mitra lahan praktik klinik, kuota program studi, dan status keaktifan.</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm">
-        <label class="relative flex items-center">
+      <div class="w-full sm:w-auto flex flex-wrap items-center gap-gutter-sm">
+        <label class="relative flex items-center w-full sm:w-auto">
           <span class="sr-only">Cari lahan praktik</span>
           <span class="material-symbols-outlined text-title-sm text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
-          <input id="admin-search" type="text" placeholder="Cari nama lahan atau kota..." class="w-64 bg-surface-card text-on-surface border border-outline-variant rounded pl-9 pr-gutter-md py-2 font-body text-body-sm placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+          <input id="admin-search" type="text" placeholder="Cari nama lahan atau kota..." class="w-full sm:w-64 bg-surface-card text-on-surface border border-outline-variant rounded pl-9 pr-gutter-md py-2 font-body text-body-sm placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
         </label>
 
         <!-- COMPONENT: button-with-icon -->
@@ -189,8 +219,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
 
-    <!-- 3. Tabel 10 Baris -->
-    <div class="bg-surface-card border border-outline-variant rounded overflow-hidden">
+    <!-- 3. Tabel 10 Baris (Desktop & Tablet >=768px) -->
+    <div class="hidden md:block bg-surface-card border border-outline-variant rounded overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -380,6 +410,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
+    <!-- 3b. Susunan Kartu per Lahan (Mobile <768px) -->
+    <div id="admin-card-list" class="grid grid-cols-1 gap-gutter-sm md:hidden"></div>
+
     <!-- 4. Paginasi -->
     <nav aria-label="Paginasi tabel lahan praktik" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
       <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Menampilkan 1–10 dari 12 lahan praktik</span>
@@ -427,8 +460,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
+      const btnMobileMenu = document.getElementById("btn-mobile-menu");
+      const mobileDrawer = document.getElementById("mobile-nav-drawer");
+      if (btnMobileMenu && mobileDrawer) {
+        btnMobileMenu.addEventListener("click", function () {
+          const isOpen = !mobileDrawer.classList.contains("hidden");
+          mobileDrawer.classList.toggle("hidden", isOpen);
+          btnMobileMenu.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
+
       const searchInput = document.getElementById("admin-search");
       const rows = Array.from(document.querySelectorAll("[data-row]"));
+      const cardList = document.getElementById("admin-card-list");
       const modal = document.getElementById("modal-hapus");
       const modalNama = document.getElementById("modal-nama-lahan");
       const btnTutup = document.getElementById("modal-tutup");
@@ -436,35 +480,90 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const btnKonfirmasi = document.getElementById("modal-konfirmasi");
 
       let targetRow = null;
+      let targetCard = null;
+      const rowToCard = new Map();
+
+      function openDeleteModal(nama, row, card) {
+        targetRow = row;
+        targetCard = card;
+        modalNama.textContent = nama;
+        modal.hidden = false;
+      }
+
+      if (cardList) {
+        rows.forEach(function (row) {
+          const cells = row.querySelectorAll("td");
+          if (cells.length < 6) return;
+          const nama = cells[0].textContent.trim();
+          const jenis = cells[1].textContent.trim();
+          const kota = cells[2].textContent.trim();
+          const kuotaHtml = cells[3].innerHTML;
+          const statusHtml = cells[4].innerHTML;
+
+          const card = document.createElement("article");
+          card.setAttribute("data-card", "");
+          card.setAttribute("data-nama", row.getAttribute("data-nama") || nama);
+          card.setAttribute("data-kota", row.getAttribute("data-kota") || kota);
+          card.className = "bg-surface-card border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm";
+
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-gutter-sm">' +
+              '<div class="min-w-0 flex flex-col gap-0.5">' +
+                '<h2 class="font-title text-title-sm text-on-surface">' + nama + '</h2>' +
+                '<p class="font-body text-body-sm text-on-surface-muted">' + jenis + ' · ' + kota + '</p>' +
+              '</div>' +
+              '<div class="shrink-0">' + statusHtml + '</div>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">' +
+              '<div>' + kuotaHtml + '</div>' +
+              '<div class="flex items-center gap-gutter-md">' +
+                '<button type="button" class="font-label text-label-sm text-primary hover:text-primary-hover underline cursor-pointer">Ubah</button>' +
+                '<button type="button" data-card-delete="' + nama.replace(/"/g, "&quot;") + '" class="font-label text-label-sm text-error hover:underline cursor-pointer">Hapus</button>' +
+              '</div>' +
+            '</div>';
+
+          const delBtn = card.querySelector("[data-card-delete]");
+          if (delBtn) {
+            delBtn.addEventListener("click", function () {
+              openDeleteModal(nama, row, card);
+            });
+          }
+
+          cardList.appendChild(card);
+          rowToCard.set(row, card);
+        });
+      }
 
       searchInput.addEventListener("input", function () {
         const q = searchInput.value.trim().toLowerCase();
         rows.forEach(function (row) {
           const nama = (row.getAttribute("data-nama") || "").toLowerCase();
           const kota = (row.getAttribute("data-kota") || "").toLowerCase();
-          row.hidden = q !== "" && !nama.includes(q) && !kota.includes(q);
+          const shouldHide = q !== "" && !nama.includes(q) && !kota.includes(q);
+          row.hidden = shouldHide;
+          const card = rowToCard.get(row);
+          if (card) card.hidden = shouldHide;
         });
       });
 
       document.querySelectorAll("[data-delete-name]").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          targetRow = btn.closest("tr");
-          modalNama.textContent = btn.getAttribute("data-delete-name");
-          modal.hidden = false;
+          const row = btn.closest("tr");
+          openDeleteModal(btn.getAttribute("data-delete-name"), row, rowToCard.get(row) || null);
         });
       });
 
       function closeModal() {
         modal.hidden = true;
         targetRow = null;
+        targetCard = null;
       }
 
       btnTutup.addEventListener("click", closeModal);
       btnBatal.addEventListener("click", closeModal);
       btnKonfirmasi.addEventListener("click", function () {
-        if (targetRow) {
-          targetRow.hidden = true;
-        }
+        if (targetRow) targetRow.hidden = true;
+        if (targetCard) targetCard.hidden = true;
         closeModal();
       });
     })();
