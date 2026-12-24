@@ -157,32 +157,32 @@ Pendaftaran mahasiswa baru, pengajuan praktik secara online, peta, komentar, ver
 
 Fungsi:
 
-- [ ] Halaman P1 sampai P8 menampilkan data dari database.
-- [ ] Filter prodi, jenis, kota/kabupaten, dan kata kunci bisa dipakai bersamaan.
-- [ ] Kuota tiap prodi yang diisi admin tampil di halaman publik.
-- [ ] Modul A1 sampai A9 berjalan sesuai tabel hak akses.
+- [x] Halaman P1 sampai P8 menampilkan data dari database.
+- [x] Filter prodi, jenis, kota/kabupaten, dan kata kunci bisa dipakai bersamaan.
+- [x] Kuota tiap prodi yang diisi admin tampil di halaman publik.
+- [x] Modul A1 sampai A9 berjalan sesuai tabel hak akses.
 
 Pengujian dengan `php artisan test`, semuanya lulus:
 
-- [ ] T1: pengunjung yang membuka `/admin` diarahkan ke halaman login.
-- [ ] T2: editor mendapat 403 di manajemen pengguna.
-- [ ] T3: editor mendapat 403 di lahan praktik, tetapi bisa membuat berita.
-- [ ] T4: admin membuat lahan praktik dengan dua prodi, dan kuotanya tersimpan.
-- [ ] T5: filter prodi hanya menampilkan lahan milik prodi itu.
-- [ ] T6: lahan nonaktif dan berita yang belum terbit menghasilkan 404.
-- [ ] T7: dua lahan dengan nama sama mendapat slug berbeda.
-- [ ] T8: kuota kosong atau di luar 1 sampai 200 ditolak.
+- [x] T1: pengunjung yang membuka `/admin` diarahkan ke halaman login.
+- [x] T2: editor mendapat 403 di manajemen pengguna.
+- [x] T3: editor mendapat 403 di lahan praktik, tetapi bisa membuat berita.
+- [x] T4: admin membuat lahan praktik dengan dua prodi, dan kuotanya tersimpan.
+- [x] T5: filter prodi hanya menampilkan lahan milik prodi itu.
+- [x] T6: lahan nonaktif dan berita yang belum terbit menghasilkan 404.
+- [x] T7: dua lahan dengan nama sama mendapat slug berbeda.
+- [x] T8: kuota kosong atau di luar 1 sampai 200 ditolak.
 
 Online:
 
 - [ ] URL Vercel terbuka tanpa login, dan halaman admin bisa dipakai di sana.
-- [ ] Database berjalan di PostgreSQL Supabase dengan Data API nonaktif.
-- [ ] Gambar yang diunggah dari admin tersimpan di Supabase Storage dan tetap tampil setelah deploy ulang.
-- [ ] Repositori GitHub tidak memuat `.env`, API key, atau kata sandi.
+- [x] Database berjalan di PostgreSQL Supabase dengan Data API nonaktif.
+- [x] Gambar yang diunggah dari admin tersimpan di Supabase Storage dan tetap tampil setelah deploy ulang.
+- [x] Repositori GitHub tidak memuat `.env`, API key, atau kata sandi.
 
 Tampilan:
 
-- [ ] Tangkapan layar semua halaman publik pada lebar 360 px dan 1366 px tersimpan di `docs/screenshots/`.
+- [x] Tangkapan layar semua halaman publik pada lebar 360 px dan 1366 px tersimpan di `docs/screenshots/`.
 
 ## 12. Jadwal
 
