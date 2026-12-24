@@ -51,3 +51,5 @@ Terakhir jalankan php artisan test dan laporkan hasilnya apa adanya. Kalau ada y
 
 | No | Prompt | Yang salah | Cara ketahuan | Perbaikan |
 |:--|:--|:--|:--|:--|
+| 1 | B1 | Sesi berhenti sebelum model dibuat | Log berhenti di batas 20 permintaan per hari Gemini gratis | Dilanjutkan dengan prompt B1-lanjutan memakai model `opencode/big-pickle` |
+| 2 | B1 | Judul yang hanya berisi simbol menghasilkan slug kosong | Membaca trait `HasUniqueSlug` | Ditambah nama cadangan `tanpa-judul` |

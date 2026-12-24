@@ -1,0 +1,70 @@
+PROMPT
+Jangan membuat atau mengubah apa pun. (1) Tampilkan skema parameter tool generate_screen_from_text dan edit_screens dari server MCP stitch: nama parameter, wajib atau tidak, dan nilai yang diizinkan. (2) Sebutkan nama semua tool di server stitch. (3) Panggil get_project untuk proyek 10076316374028758858 lalu 11228846695502340921, dan bandingkan nilai field tingkat atasnya selain daftar layar dan tema (misalnya projectType, origin, metadata, visibility, deviceType).
+
+
+JAWABAN
+### 1. Skema Parameter Tool (`stitch`)
+
+#### `generate_screen_from_text` ([generate_screen_from_text.json](file:///C:/Users/muham/.gemini/antigravity-cli/mcp/stitch/generate_screen_from_text.json))
+
+| Parameter | Wajib? | Tipe | Nilai yang Diizinkan / Keterangan |
+| :--- | :---: | :--- | :--- |
+| `projectId` | **Wajib** | `string` | ID proyek tanpa awalan `projects/` (contoh: `4044680601076201931`) |
+| `prompt` | **Wajib** | `string` | Teks prompt untuk membuat layar |
+| `designSystem` | Opsional | `string` | ID design system (contoh: `assets/15996705518239280238`); kosongkan untuk layar pertama agar dibuat otomatis |
+| `deviceType` | Opsional | `string` (enum) | `DEVICE_TYPE_UNSPECIFIED`, `MOBILE`, `DESKTOP`, `TABLET`, `AGNOSTIC` |
+| `modelId` | Opsional | `string` (enum) | `MODEL_ID_UNSPECIFIED`, `GEMINI_3_8_FLASH`, `GEMINI_3_5_FLASH_LITE` |
+
+#### `edit_screens` ([edit_screens.json](file:///C:/Users/muham/.gemini/antigravity-cli/mcp/stitch/edit_screens.json))
+
+| Parameter | Wajib? | Tipe | Nilai yang Diizinkan / Keterangan |
+| :--- | :---: | :--- | :--- |
+| `projectId` | **Wajib** | `string` | ID proyek tanpa awalan `projects/` (contoh: `4044680601076201931`) |
+| `selectedScreenIds` | **Wajib** | `string[]` | Array ID layar yang akan diedit, tanpa awalan `screens/` (contoh: `["98b50e2ddc9943efb387052637738f61"]`) |
+| `prompt` | **Wajib** | `string` | Teks prompt untuk mengedit layar |
+| `deviceType` | Opsional | `string` (enum) | `DEVICE_TYPE_UNSPECIFIED`, `MOBILE`, `DESKTOP`, `TABLET`, `AGNOSTIC` |
+| `modelId` | Opsional | `string` (enum) | `MODEL_ID_UNSPECIFIED`, `GEMINI_3_8_FLASH`, `GEMINI_3_5_FLASH_LITE` |
+
+---
+
+### 2. Semua Tool di Server MCP `stitch` (18 tool)
+
+1. `apply_design_system`
+2. `create_design_system`
+3. `create_design_system_from_design_md`
+4. `create_project`
+5. `delete_project`
+6. `download_file`
+7. `edit_screens`
+8. `generate_screen_from_text`
+9. `generate_variants`
+10. `get_project`
+11. `get_screen`
+12. `list_design_systems`
+13. `list_projects`
+14. `list_screens`
+15. `update_design_system`
+16. `update_project`
+17. `update_screen`
+18. `upload_design_md`
+
+---
+
+### 3. Perbandingan `get_project` (Field Tingkat Atas Selain `screenInstances` & `designTheme`)
+
+| Field | `10076316374028758858` | `11228846695502340921` | Perbandingan |
+| :--- | :--- | :--- | :--- |
+| `name` | `projects/10076316374028758858` | `projects/11228846695502340921` | Berbeda |
+| `title` | `STIKES Bina Meratus Website` | `Universitas Teknologi Nusantara Portal` | Berbeda |
+| `visibility` | `PRIVATE` | `PRIVATE` | Sama |
+| `createTime` | `2026-12-24T07:01:31.971804Z` | `2026-12-07T03:47:51.260080Z` | Berbeda |
+| `updateTime` | `2026-12-24T08:06:08.770521Z` | `2026-12-14T06:25:02.936290Z` | Berbeda |
+| `projectType` | `DESIGN_V2` | `DESIGN_V2` | Sama |
+| `origin` | `WEB` | `WEB` | Sama |
+| `metadata` | `{"userRole": "OWNER"}` | `{"userRole": "OWNER"}` | Sama |
+| `sharingSettings` | `{"accessType": "RESTRICTED"}` | `{"accessType": "RESTRICTED"}` | Sama |
+| `dataBoundary` | `CONSUMER_3P` | `CONSUMER_3P` | Sama |
+| `thumbnailScreenshot` | `name`: `projects/10076316374028758858/files/3780705607996999476` (+ `downloadUrl`) | `name`: `projects/11228846695502340921/files/9415038488339789265` (+ `downloadUrl`) | Berbeda (file & URL masing-masing) |
+| `deviceType` | *(tidak ada di respons)* | *(tidak ada di respons)* | Sama (tidak dikembalikan) |
+
+**Ringkasan:** Semua field konfigurasi/status tingkat atas (`projectType`, `origin`, `visibility`, `metadata`, `sharingSettings`, `dataBoundary`) identik pada kedua proyek, dan `deviceType` tidak muncul di tingkat atas proyek pada keduanya. Perbedaannya hanya pada identitas, judul, stempel waktu (`createTime`/`updateTime`), dan aset `thumbnailScreenshot`.

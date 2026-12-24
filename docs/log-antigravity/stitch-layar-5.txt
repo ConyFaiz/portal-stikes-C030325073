@@ -1,0 +1,21 @@
+PROMPT
+Panggil list_design_systems untuk proyek 10076316374028758858 dan ambil ID design system-nya. Lalu panggil tool generate_screen_from_text dari server MCP stitch satu kali saja, dengan projectId 10076316374028758858, designSystem berisi ID tadi, modelId GEMINI_3_8_FLASH, deviceType DESKTOP, dan prompt persis seperti teks di antara tanda <<< dan >>>. Setelah selesai, laporkan judul dan ID layar yang dibuat. Kalau tool gagal, laporkan pesan galatnya dan jangan mengulang.
+
+<<<
+Buat halaman admin "Lahan Praktik" untuk staf akademik, dengan warna dan huruf yang sama tetapi lebih padat.
+
+Susunan:
+1. Menu samping: Dasbor, Berita, Pengumuman, Lahan Praktik, Program Studi, Fasilitas, Profil Kampus, Pengguna. Nama pengguna, role, dan tombol keluar di bawah.
+2. Judul halaman, kolom pencarian, dan tombol "Tambah lahan".
+3. Tabel 10 baris: nama, jenis, kota/kabupaten, prodi dan kuota, status aktif atau nonaktif, tombol Ubah dan Hapus.
+4. Paginasi.
+
+Tampilkan juga jendela konfirmasi hapus yang menyebut nama lahan.
+
+Gaya proyek: hijau tua #12504A, bata #B8431F untuk tombol utama, kuning #F2B84B hanya untuk penanda kuota, latar #F5F8F7, teks #1B2A28, judul Source Serif 4, isi Source Sans 3, sudut 8 px, garis tepi tipis, tanpa gradasi. Semua teks berbahasa Indonesia.
+>>>
+
+JAWABAN
+- **ID Design System (`list_design_systems`)**: `assets/canvas_node_node_9240544806395574058` (*STIKES Bina Meratus - Design System*)
+- **Status `generate_screen_from_text`**: Gagal (tidak diulang sesuai instruksi)
+- **Pesan Galat**: `Encountered error in tool execution: Precondition check failed.`

@@ -1,0 +1,22 @@
+PROMPT
+Panggil tool generate_screen_from_text dari server MCP stitch satu kali saja, dengan projectId 10076316374028758858, deviceType DESKTOP, dan prompt persis seperti teks di antara tanda <<< dan >>>. Setelah selesai, laporkan judul dan ID layar yang dibuat. Kalau tool gagal, laporkan pesan galatnya dan jangan mengulang.
+
+<<<
+Buat halaman admin "Tambah lahan praktik" dengan gaya admin yang sama.
+
+Isian satu kolom: nama, jenis lahan, kota/kabupaten, alamat, telepon, layanan, foto, dan status aktif.
+Bagian "Program studi dan kuota": empat baris berisi kotak centang nama prodi dan kolom angka kuota. Kolom kuota hanya aktif kalau prodinya dicentang.
+Label selalu tampil di atas kolom. Tampilkan contoh pesan kesalahan di bawah kolom kuota: "Kuota harus antara 1 dan 200."
+Tombol "Simpan" dan "Batal" di bawah.
+
+Gaya proyek: hijau tua #12504A, bata #B8431F untuk tombol utama, kuning #F2B84B hanya untuk penanda kuota, latar #F5F8F7, teks #1B2A28, judul Source Serif 4, isi Source Sans 3, sudut 8 px, garis tepi tipis, tanpa gradasi. Semua teks berbahasa Indonesia.
+>>>
+
+JAWABAN
+Pemanggilan tool `generate_screen_from_text` pada server MCP `stitch` gagal dengan pesan galat:
+
+```
+Encountered error in tool execution: Precondition check failed.
+```
+
+Sesuai instruksi, pemanggilan tidak diulang.
